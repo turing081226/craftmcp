@@ -151,6 +151,7 @@ class ServiceTests(unittest.TestCase):
 class MCPTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         asyncio.get_running_loop().set_debug(False)
+        (ROOT / ".cache").mkdir(exist_ok=True)
 
     async def test_actual_mcp_image_blocks_and_structured_errors(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as directory:

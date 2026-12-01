@@ -119,6 +119,9 @@ class AdapterTests(unittest.TestCase):
 
 
 class MCPTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        (ROOT / ".cache").mkdir(exist_ok=True)
+
     async def test_tools_validate_actions_and_capture_focuses_first(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as directory:
             captures = ClientCaptureService(Path(directory), backend=FakeBackend())
