@@ -1,0 +1,16 @@
+﻿name: MobMorph
+version: 3.1.0
+depend: [ProtocolLib]
+main: local.craftmcp.morph.MobMorphPlugin
+api-version: '1.20'
+author: CraftMCP
+description: Disguise as any spawnable living mob.
+commands:
+  morph:
+    description: Disguise as a mob or return to your player appearance.
+    usage: /morph <mob|off|self>
+    permission: mobmorph.use
+permissions:
+  mobmorph.use:
+    description: Allows using /morph.
+    default: true
