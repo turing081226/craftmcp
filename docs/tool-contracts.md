@@ -1,8 +1,6 @@
-# 공통 도구 계약 v1 — A의 첫 검토 초안
+# 공통 도구 계약 v1
 
-작성: 2026-11-10 (KST). [분업안](team-work-split-2026-11-03.md) §3에 따른 **검토용 초안**이다. 팀 합의를 완료했다고 간주하지 않는다. 구현은 `mcp_server/models/contracts.py`이며 서비스 구현을 import하지 않는다. 기존 debugger JSON Lines 프로토콜과 기존 도구 응답 형식은 유지한다.
-
-2026-11-17 보완: 최신 main `887318c`와 C 브랜치의 API 차이·공용 앱 종료 순서 조정은 [A 통합 인계 기록](a-runtime-handoff-2026-11-17.md)을 함께 확인한다.
+작성: 2026-11-10 (KST), 2026-11-17 보완. 구현은 `mcp_server/models/contracts.py`이며 서비스 구현을 import하지 않는다. 기존 debugger JSON Lines 프로토콜과 기존 도구 응답 형식은 유지한다.
 
 ## runtime
 
@@ -172,4 +170,4 @@ await debugger_service.close()
 
 ## 이후 계약 확장
 
-B 소유의 job, C 소유의 build/deployment, D 소유의 run/evidence는 해당 담당자의 예제·시험과 함께 취합한다. 이 초안에서 별도 모델을 미리 만들지 않는다. A의 독립 검증과 공용 연결의 완료 범위는 [작업 기록](runtime-work-plan-2026-11-10.md)에서 구분한다.
+B 소유의 job, C 소유의 build/deployment, D 소유의 run/evidence는 해당 담당자의 예제·시험과 함께 취합한다. 이 초안에서 별도 모델을 미리 만들지 않는다.

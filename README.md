@@ -1,96 +1,101 @@
-# craftmcp
-마인크래프트 개발을 위한 MCP
+# CraftMCP
 
-히히히
+AI(Claude Code 등 MCP 호스트)가 **Minecraft Paper 플러그인 개발**을 처음부터 끝까지 돕도록 만든 MCP 서버입니다.
 
-**처음 사용한다면 [CraftMCP 사용법](docs/usage.md)부터 보세요.** 설치·연결, 도구 목록, 요청 예시,
-화면 캡처·게임 조작, 문제 해결을 한 문서에 정리했습니다. 테스트 서버는 [Paper 서버 준비](docs/paper-server-setup.md)를 따릅니다.
+AI가 직접 다음을 할 수 있습니다.
 
----
+- Paper 테스트 서버 시작·종료, 접속자·서버 로그 확인
+- Java 소스로 플러그인 **빌드 → 서버 배포 → 활성화 확인 → 롤백**
+- JDWP로 서버 JVM에 붙어 **중단점·스택·변수 확인**
+- Minecraft 게임 화면 **캡처**, 채팅 명령 입력·이동·클릭 등 **게임 조작**으로 기능을 눈으로 검증
 
-## 남은 구현·검증 계획
+> 처음이라면 **[CraftMCP 사용법](docs/usage.md)** 부터 보세요. 설치·연결, 도구 목록, 요청 예시, 문제 해결이 한 문서에 있습니다.
 
-[2026-11-17 A·B·C·D 통합 결과](docs/integration-2026-11-17.md)에 공용 도구 21개,
-runtime 설정, build_id 기반 배포·롤백 및 실제 Paper 인수 시험을 정리했습니다.
-기존 분업 문서의 연결 예정 상태보다 이 통합 기록을 우선 확인하세요.
+## 요구 사항
 
-최신 main과 C의 화면 캡처 기능을 합친 공용 앱은 **26개 도구**를 제공합니다.
-[C/main 통합 기록](docs/c-main-integration-2026-11-17.md)과
-[Minecraft 화면 캡처 사용법](docs/client-capture.md)에서 통합 범위와 검증 방법을 확인할 수 있습니다.
+| 프로그램 | 용도 |
+|---|---|
+| Python 3.11~3.13, [uv](https://docs.astral.sh/uv/) | MCP 서버 실행 |
+| JDK 17 | Paper 서버, 플러그인 빌드, 디버거 |
+| Paper 1.20.1 | 테스트 서버 ([준비 방법](docs/paper-server-setup.md)) |
+| Claude Code 등 MCP 호스트 | AI가 도구를 호출 |
+| Windows 10/11 + Minecraft Java 1.20.1 | 화면 캡처·게임 조작을 쓸 때만 |
 
-[2026-11-03 후속 계획](docs/remaining-plan-2026-11-03.md)에 현재 구현, 추가 MCP 도구의 입력·결과 계약, 빌드·배포 보완, 실제 통합 검증 순서를 정리했습니다. 시험용 플러그인 종류는 미정입니다.
+## 빠른 시작
 
-[4인 병렬 개발 분업안](docs/team-work-split-2026-11-03.md)에서 A·B·C·D별 담당 도구·파일, 공통 계약, 독립 개발 방법과 통합 완료 기준을 확인할 수 있습니다.
+```powershell
+git clone -b release https://github.com/turing081226/craftmcp.git
+cd craftmcp
+uv sync --locked --python python
+```
 
-[D → B RCON·디버거 통합 계약](docs/d-rcon-debugger-contract.md)에 실행할 fixture 명령,
-출력 파서, 중단점·기대 변수, ID 연결 및 실제 Paper 검증 절차를 정리했습니다.
-[검증 기록](docs/d-rcon-debugger-validation.md)에서 B의 실제 job·공용 MCP 앱을 사용한 Paper 통합 결과를 확인할 수 있습니다.
+1. [Paper 서버 준비](docs/paper-server-setup.md)를 따라 `mc_server/`에 `paper.jar`, `server.properties`, EULA를 준비합니다.
+   Paper·Minecraft 서버 jar는 라이선스상 이 저장소에 포함하지 않습니다.
+2. `mcp_server/.env.example`을 `mcp_server/.env`로 복사하고 `MC_SERVER_DIR`(절대 경로)과 `MC_RCON_PASSWORD`를 채웁니다.
+   게임 조작까지 허용하려면 `CRAFTMCP_GAME_INPUT=1`을 추가합니다.
+3. `.mcp.example.json`을 `.mcp.json`으로 복사하고 `C:/path/to/craftmcp`를 clone한 절대 경로로 바꿉니다.
+4. 저장소 폴더에서 Claude Code를 열고 `/mcp`에서 `craftmcp`가 connected이며 도구가 **29개**인지 확인합니다.
+   첫 기동은 10~30초 걸릴 수 있어 `.claude/settings.json`에서 연결 제한을 90초로 늘려 두었습니다.
 
-## 각 파일의 역할
+`.env`와 `.mcp.json`은 PC마다 다르므로 커밋하지 않습니다(`.gitignore` 처리됨).
 
-| 파일 및 디렉터리                             | 역할                | 비고                |
-| ------------------------------------- | ----------------- | ----------------- |
-| `README.md`                           | 프로젝트 소개 및 실행 방법   | 기존 파일 유지          |
-| `.gitignore`                          | Git에서 제외할 파일 지정   | 서버 데이터 및 비밀 정보 제외 |
-| `.env.example`                        | 환경 변수 예시          | 실제 비밀번호는 기록하지 않음  |
-| `docs/decisions.md`                   | 기술적 의사결정 기록       | Java, Paper 버전 등  |
-| `docs/paper-server-setup.md`          | 서버 설치 및 실행 안내     | 팀원 공통 매뉴얼         |
-| `mc_server/start.sh`                  | Linux/macOS 서버 실행 | 실행 권한 필요          |
-| `mc_server/start.bat`                 | Windows 서버 실행     | Windows 팀원용       |
-| `mc_server/server.properties.example` | 공통 서버 설정          | 실제 설정의 원본         |
-| `mcp_server/`                         | Python MCP 서버     | 디버거 MCP 도구와 프로세스 통신 |
-| `plugin_template/`                    | Paper 플러그인        | 디버거 콘솔 재현 샘플 포함 |
-| `plugin_template/blaze_fireball/`     | 예제 Paper 플러그인     | 블레이즈 막대기 파이어볼 ([README](plugin_template/blaze_fireball/README.md)) |
-| `eval/`                               | 테스트 시나리오 및 평가 코드  | 실험 결과 평가          |
-| `data/`                               | 실험 데이터            | 대용량 데이터는 별도 관리 고려 |
-
-## MCP 서버와 JVM 디버거 실행
-
-공용 MCP 서버는 runtime·job·RCON·플러그인·JVM 디버거·화면 캡처 도구를 함께 등록합니다. 먼저
-`mcp_server/.env`에 `MC_SERVER_DIR`과 `MC_RCON_PASSWORD`를 설정한 뒤 저장소 루트에서
-다음처럼 실행합니다.
+직접 실행하려면:
 
 ```powershell
 .\.venv\Scripts\python.exe -m mcp_server.server
 ```
 
-### Claude Code 등 MCP 호스트에 연결
+### JVM 디버거 (선택)
 
-1. `uv sync --locked --python python`으로 `.venv`를 만든다.
-2. `mcp_server/.env.example`을 `mcp_server/.env`로 복사하고 `MC_SERVER_DIR`(각자의 절대 경로)와 `MC_RCON_PASSWORD`를 채운다.
-3. `.mcp.example.json`을 `.mcp.json`으로 복사하고 `C:/path/to/craftmcp`를 각자 clone한 경로로 바꾼다.
-   `.mcp.json`과 `.env`는 PC마다 다르므로 커밋하지 않는다(`.gitignore` 처리됨).
-4. 호스트를 재시작한다. 첫 기동은 라이브러리 로딩으로 10~30초 걸릴 수 있어 `.claude/settings.json`에서
-   MCP 연결 제한을 90초(`MCP_TIMEOUT`)로 늘려 두었다.
-
-AI가 게임 창을 불러오고 명령어 입력·이동·클릭까지 하게 하려면 `mcp_server/.env`에
-`CRAFTMCP_GAME_INPUT=1`을 추가한다. 자세한 내용과 안전장치는 [캡처·게임 입력 문서](docs/client-capture.md#게임-입력)를 참고한다.
-
-JVM 디버거를 사용하려면 먼저 Java 헬퍼를 빌드합니다.
+디버거 도구를 쓰려면 Java 헬퍼를 한 번 빌드하고, `debugger.example.json`을 `debugger.local.json`으로 복사한 뒤
+MCP 서버 프로세스에 `DEBUGGER_CONFIG=debugger.local.json`을 지정합니다.
 
 ```powershell
-.\debugger_helper\gradlew.bat -p .\debugger_helper --no-daemon jar compileDebuggee compileDebuggeeWithoutVars
+.\debugger_helper\gradlew.bat -p .\debugger_helper --no-daemon jar
 ```
 
-실제 디버거 설정은 `debugger.example.json`을 복사해 로컬 파일로 만든 뒤,
-공용 서버를 실행하는 프로세스에 `DEBUGGER_CONFIG=debugger.local.json` 환경변수를 지정합니다.
-`debugger.local.json`과 디버거 증거 파일은 저장소에 커밋하지 않습니다.
+자세한 내용은 [JVM 디버거 안내](docs/debugger-python.md)를 참고하세요.
 
-## 디버거 Python·MCP 실행
+## 제공 도구 (29개)
 
-분업안의 B 구현, A의 실제 Java 헬퍼 연결, Paper 검증 절차는
-[Python 디버거 안내](docs/debugger-python.md)를 따른다.
+| 분류 | 도구 |
+|---|---|
+| 서버 | `list_runtimes`, `get_runtime_status`, `start_server`, `stop_server`, `list_players`, `get_server_log` |
+| 명령 job | `execute_command`, `get_job`, `cancel_job` |
+| 플러그인 | `build_plugin`, `deploy_plugin`, `rollback_plugin`, `get_plugin_status` |
+| 디버거 | `attach_debugger`, `set_breakpoint`, `get_stack_trace`, `get_variables`, `resume_execution` 등 8개 |
+| 화면 | `list_game_clients`, `capture_game_view`, `get_game_capture`, `record_visual_assertion`, `get_visual_run_evidence` |
+| 게임 조작 | `focus_game_window`, `run_game_chat_command`, `send_game_input` |
 
-```powershell
-uv sync --locked --python python
-.\.venv\Scripts\python.exe -m unittest discover -s tests/debugger_python -p "test_*.py" -v
-```
+요청 예시와 각 도구의 동작은 [사용법](docs/usage.md#2-도구-한눈에-보기)에 있습니다.
 
-모의 시험과 실제 JDI 시험을 구분한다. 실제 JDI 시험에는 A의 Java 빌드 산출물이 필요하며,
-Paper 전체 흐름은 `tests/debugger_python/probe_paper.py`로 별도 검증한다.
+## 저장소 구성
 
+| 경로 | 내용 |
+|---|---|
+| `mcp_server/` | Python MCP 서버 (도구·서비스·어댑터) |
+| `debugger_helper/` | JDI 기반 Java 디버거 헬퍼 |
+| `plugin_template/` | `build_plugin`이 사용하는 Gradle 템플릿 |
+| `plugin_template/blaze_fireball/`, `morph/`, `weight/` | 예제 플러그인 |
+| `plugin_template/debugger_sample/` | 디버거·RCON 검증용 샘플 플러그인 |
+| `mc_server/` | Paper 서버 실행 스크립트와 `server.properties` 예시 |
+| `docs/` | 사용법·설정·도구 계약 문서 |
+| `tests/` | 단위·통합 시험 ([테스트 방법](docs/testing.md)) |
 
-## 테스트
+## 문서
 
-환경 준비부터 모의 시험, 실제 JVM·Paper, RCON 검증까지는 [테스트 방법](docs/testing.md)을 따른다.
-루트의 `uv sync --locked --python python`으로 디버거와 RCON 의존성을 함께 설치한다.
+- [사용법](docs/usage.md) · [Paper 서버 준비](docs/paper-server-setup.md)
+- [화면 캡처·게임 입력](docs/client-capture.md)
+- [플러그인 빌드·배포](docs/plugin-build-deploy.md) · [도구 입력·결과 계약](docs/tool-contracts.md)
+- [JVM 디버거](docs/debugger-python.md) · [Java 헬퍼](docs/debugger-java.md) · [헬퍼 통신 계약](docs/debugger-protocol.md)
+- [테스트 방법](docs/testing.md) · [기술 결정](docs/decisions.md)
+- [변경 기록](CHANGELOG.md)
+
+## 주의
+
+- 게임 조작은 로그인한 플레이어 권한으로 실행됩니다. 공용·실서버 계정에서는 `CRAFTMCP_GAME_INPUT`을 켜지 마세요.
+- 테스트용 로컬 Paper 서버에서만 사용하세요. RCON 비밀번호는 `.env`에만 두고 커밋하지 않습니다.
+
+## 라이선스
+
+[MIT](LICENSE)

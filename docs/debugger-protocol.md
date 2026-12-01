@@ -3,7 +3,7 @@
 작성일: 2026-10-13  
 상태: 구현 전 기준 계약. 자체 프로토콜이며 DAP·JDWP의 메시지 형식이 아니다.
 
-담당 배정은 [2인 분업안](debugger-work-split.md), 기능 범위는 [디버거 계획](debugger-plan.md)을 따른다. Java 헬퍼가 JVM에 JDI/JDWP로 연결하며, 이 계약은 Python과 헬퍼 사이에서만 사용한다.
+Java 헬퍼가 JVM에 JDI/JDWP로 연결하며, 이 계약은 Python과 헬퍼 사이에서만 사용한다.
 
 ## 1. 프로세스와 메시지
 

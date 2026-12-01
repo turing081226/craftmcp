@@ -2,7 +2,7 @@
 
 작성일: 2026-11-10 (KST). 통합 기준 main: `0e9f89f` (`B`).
 
-이 문서는 [4인 분업안](team-work-split-2026-11-03.md)의 D1–D3 및 B4 연결을 위한 인수 자료다.
+이 문서는 디버거 샘플 플러그인의 RCON fixture와 디버거 도구 연결을 위한 계약이다.
 fixture 명령·출력·파서를 B의 실제 `JobManager`와 공용 MCP 앱에 연결했다.
 아래 JSON은 현재 구현의 공개 형식이다. B의 기존 JSON 문자열 반환 형식을 유지하며 driver가
 JSON을 디코딩한다. 공용 Runtime/Job 모델을 D가 별도로 만들지 않는다.

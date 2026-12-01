@@ -189,9 +189,9 @@ CRAFTDEBUG status=ok run_id=manual-001 damage=10
 
 주요 증거:
 
-- [실제 Paper 검증 요약](../data/debugger/57ddd418e44d40d4afd610b23a7f9be2/paper-validation-summary.json)
-- [Paper 중단 위치·조회 값](../data/debugger/57ddd418e44d40d4afd610b23a7f9be2/probe-summary.json)
-- [실제 단독 JVM의 stdio MCP/JDI 증거](../data/debugger/22b0904a57bb470793025d7bebad0f63/validation-summary.json)
+- 실제 Paper 검증 요약: `data/debugger/<run_id>/paper-validation-summary.json`
+- Paper 중단 위치·조회 값: `data/debugger/<run_id>/probe-summary.json`
+- 실제 단독 JVM의 stdio MCP/JDI 증거: `data/debugger/<run_id>/validation-summary.json`
 
 증거 데이터는 로컬 파일이며 Git에서는 제외된다. 재현하려면 위 명령으로 다시 생성한다.
 

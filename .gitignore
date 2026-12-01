@@ -253,5 +253,15 @@ node_modules/
 .mcp.json
 .claude/settings.local.json
 
+# Paper bootstrap output when the server is launched from the repo root
+# (Mojang/Paper jars and downloaded libraries must not be redistributed)
+/cache/
+/libraries/
+/versions/
+
+# Runtime build workspace and plugin backups created by build_plugin/deploy_plugin
+/data/build_workspace/
+/data/plugin_backups/
+
 # MobMorph: skins rendered from the Minecraft client jar (Mojang assets; regenerate with tools/MobSkinTool.java)
 plugin_template/morph/skins/
