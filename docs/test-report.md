@@ -1,7 +1,7 @@
 # 테스트 보고서
 
 Wildbound의 테스트 결과, 기능별 구현 상태, 알려진 문제, 다음 확장 방향입니다.
-검증 환경은 Paper 1.20.1 (빌드 196), Java 17, Windows 11, 로컬 테스트 서버 `plugin_template/wildbound/run`입니다.
+검증 환경은 Paper 1.20.1 (빌드 196), Java 17, Windows 11, 로컬 테스트 서버 `run/`입니다.
 
 ## 테스트 결과
 
@@ -18,11 +18,11 @@ Wildbound의 테스트 결과, 기능별 구현 상태, 알려진 문제, 다음
 | DB 점검 | Python sqlite3 | 원장 23건, 이벤트 로그 12건, 감사 로그 100건, 거래 로그 1건, 매물 상태 SOLD/ACTIVE, `PRAGMA integrity_check = ok` | 성공 |
 | 성능 | Paper `tps`/`mspt` | 테스트 진행 중 TPS 20.0/20.0/20.0, 평균 틱 2.8~6.6ms | 정상 |
 
-재현: `powershell -File plugin_template/wildbound/bot-test/run-all.ps1 -FreshDb` (서버 시작 → selftest → play → 재시작 → verify → extended → 로그 오류 집계 → 종료).
+재현: `powershell -File bot-test/run-all.ps1 -FreshDb` (서버 시작 → selftest → play → 재시작 → verify → extended → 로그 오류 집계 → 종료).
 봇별 상세 결과는 실행 후 `bot-test/result-*.json`에 생성됩니다.
 
 **하지 않은 것**: 사람이 직접 하는 플레이 테스트, GUI 화면의 시각적 확인(아이콘·문구 배치), 다수 동시 접속(봇 2명만), 장시간 구동,
-online-mode 서버(`mc_server`)에서의 실행. 위 결과는 모두 봇 클라이언트와 RCON으로 얻었습니다.
+online-mode 서버에서의 실행. 위 결과는 모두 봇 클라이언트와 RCON으로 얻었습니다.
 
 ## 기능 상태
 
@@ -103,7 +103,7 @@ online-mode 서버(`mc_server`)에서의 실행. 위 결과는 모두 봇 클라
 6. **UI 문구는 한국어 고정**입니다. 메시지 파일 분리(i18n)는 하지 않았습니다. Windows 콘솔·로그 파일에서는 코드페이지 때문에 한글이 깨져 보일 수 있습니다(게임 내 표시와 DB는 UTF-8로 정상).
 7. **Ore Sense**는 시전 1회에 최대 약 15,000블록을 메인 스레드에서 읽습니다. 쿨타임으로 제한되지만 동시 사용자가 많으면 부하가 생길 수 있습니다.
 8. **`/reload`**: 다시 켜질 때 접속 중인 플레이어 프로필을 다시 붙이도록 처리했지만, Paper 권장대로 서버 재시작을 권합니다.
-9. **봇 테스트 환경은 offline-mode**입니다. online-mode 서버(`mc_server`)에 설치해 실행해 보지는 않았습니다.
+9. **봇 테스트 환경은 offline-mode**입니다. online-mode 서버에 설치해 실행해 보지는 않았습니다.
 10. 테스트 중 이벤트 시작 시 157ms 틱 스파이크 1회를 관찰해 이벤트 위치를 로드된 청크 우선으로 바꿨습니다. 수정 후에는 TPS 20.0을 유지했지만 스파이크 재발 여부는 장시간 측정하지 않았습니다.
 
 ## 다음 확장 방향

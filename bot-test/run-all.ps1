@@ -1,7 +1,7 @@
-# Wildbound full verification cycle on the local test server (plugin_template/wildbound/run).
+# Wildbound full verification cycle on the local test server (run/).
 # 1) start server  2) /rpg selftest  3) bot gameplay "play"  4) restart server
 # 5) bot "verify" (persistence)  6) extended bot checks  7) stop server
-# Usage (from plugin_template/wildbound):  powershell -File bot-test/run-all.ps1 [-FreshDb]
+# Usage (from the plugin root):  powershell -File bot-test/run-all.ps1 [-FreshDb]
 param([switch]$FreshDb)
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot

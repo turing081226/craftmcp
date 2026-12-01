@@ -1,6 +1,18 @@
-build/
+# Gradle
 .gradle/
+build/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Paper test server
 run/
+
+# Bot E2E test
 bot-test/node_modules/
 bot-test/package-lock.json
 bot-test/snapshot.json
