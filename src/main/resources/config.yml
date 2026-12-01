@@ -1,0 +1,15 @@
+# World that holds the auditorium. It is created as an empty (void) world on first use.
+world: presentation_hall
+
+# On /present start, bring every online player into the auditorium.
+# When false, only the player who ran the command is moved.
+gather-all-players: true
+
+# Put players in adventure mode while they are in the auditorium (restored when the presentation ends).
+adventure-mode: true
+
+# Players who join while a presentation is running are sent straight to the auditorium.
+join-during-presentation: true
+
+# Show "3 / 24" on the action bar of everyone in the auditorium after each slide change.
+show-slide-number: true

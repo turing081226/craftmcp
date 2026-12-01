@@ -1,0 +1,18 @@
+name: PresentationHall
+version: '${version}'
+main: local.craftmcp.presentation.PresentationHallPlugin
+api-version: '1.20'
+author: CraftMCP
+description: Shows a slide deck on a map-art screen inside a generated auditorium.
+commands:
+  present:
+    description: Run an in-game slide presentation in the auditorium.
+    usage: /present <start|next|prev|goto|end|status|remote|reload|rebuild|preview>
+    permission: presentationhall.present
+permissions:
+  presentationhall.present:
+    description: Start, control and end presentations.
+    default: op
+  presentationhall.build:
+    description: Break and place blocks inside the auditorium (creative mode only).
+    default: op
