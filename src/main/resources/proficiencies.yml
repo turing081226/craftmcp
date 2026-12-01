@@ -1,0 +1,18 @@
+# Proficiency curve: xpToNext(L) = base * L^exponent. Activity -> proficiency mapping lives in experience.yml.
+curve:
+  base: 40
+  exponent: 1.5
+  max-level: 50
+
+# Descriptions shown in the GUI and documentation
+proficiencies:
+  MINING: {korean: 채광, description: "광석과 암석을 캐며 성장. Prospector / Deep Miner / Ore Specialist의 기반"}
+  COMBAT: {korean: 전투, description: "적대 몹과 동물을 처치하며 성장. Warrior / Duelist / Defender / Hunter"}
+  FARMING: {korean: 농사, description: "작물 수확, 파종, 번식. Farmer / Herbalist"}
+  FISHING: {korean: 낚시, description: "물고기와 보물을 낚으며 성장"}
+  EXPLORATION: {korean: 탐험, description: "새로운 지역, 생물군계, 구조물, 깊이. Pathfinder / Scout / Treasure Hunter / Cartographer"}
+  CRAFTING: {korean: 제작, description: "제작, 제련, 마법 부여, 수리. Blacksmith / Engineer / Artisan"}
+  WOODCUTTING: {korean: 벌목, description: "원목 채집"}
+  BUILDING: {korean: 건축, description: "블록 설치 (장식 블록 가중). Artisan / Engineer"}
+  TRADING: {korean: 교역, description: "주민·NPC·시장 거래. Merchant / Trader / Negotiator"}
+  SURVIVAL: {korean: 생존, description: "밤 생존, 위기 극복, 식사, 길들이기"}

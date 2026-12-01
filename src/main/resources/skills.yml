@@ -1,0 +1,180 @@
+# Skill framework. type: ACTIVE | PASSIVE | TRIGGERED | UTILITY
+# acquire: AUTO (when requires met) | POINTS (spend skill points) | NPC (taught) | QUEST (reward)
+# Lists are per rank (rank 1, 2, 3). Upgrading rank N -> N+1 costs N+1 skill points.
+pvp: false
+
+skills:
+  dash:
+    name: Dash
+    korean: 질주
+    type: ACTIVE
+    acquire: POINTS
+    icon: FEATHER
+    description: ["바라보는 방향으로 순간 돌진합니다.", "3초간 낙하 피해 무효."]
+    requires: {level: 2}
+    cooldown: [8, 6.5, 5]
+    mana: [5, 5, 4]
+    params: {power: [1.3, 1.6, 1.9]}
+  heavy_strike:
+    name: Heavy Strike
+    korean: 강타
+    type: ACTIVE
+    acquire: AUTO
+    source: "Warrior 직업 또는 전투 숙련도 10"
+    icon: NETHERITE_AXE
+    description: ["다음 근접 공격이 강력한 일격이 되어", "넉백과 주변 범위 피해를 줍니다."]
+    requires: {profession: [warrior]}
+    cooldown: [12, 10, 8]
+    mana: [8, 8, 8]
+    params: {damage-bonus: [0.6, 0.85, 1.1], splash: [0.35, 0.45, 0.55]}
+  counterattack:
+    name: Counterattack
+    korean: 반격
+    type: TRIGGERED
+    acquire: AUTO
+    source: "Duelist 직업"
+    icon: SHIELD
+    description: ["방패로 공격을 막으면 자동으로 반격합니다."]
+    requires: {profession: [duelist]}
+    cooldown: [4, 3.5, 3]
+    params: {damage: [4, 6, 8]}
+  combat_reflex:
+    name: Combat Reflex
+    korean: 전투 반사신경
+    type: TRIGGERED
+    acquire: AUTO
+    source: "Defender 직업 또는 전투 숙련도 8"
+    icon: GOLDEN_APPLE
+    description: ["체력이 35% 아래로 떨어지면 저항과 신속을 얻습니다."]
+    requires: {proficiency: {COMBAT: 8}}
+    cooldown: [60, 50, 40]
+    params: {seconds: [4, 5, 6], resistance: [0, 1, 1]}
+  trail_sense:
+    name: Trail Sense
+    korean: 길 감각
+    type: UTILITY
+    acquire: AUTO
+    source: "Pathfinder 직업"
+    icon: COMPASS
+    description: ["진행 중인 월드 이벤트, 마지막 사망 지점,", "침대 또는 스폰 방향을 빛의 길로 보여줍니다."]
+    requires: {profession: [pathfinder]}
+    cooldown: [20, 15, 10]
+    mana: [5, 4, 3]
+  ore_sense:
+    name: Ore Sense
+    korean: 광맥 감지
+    type: UTILITY
+    acquire: AUTO
+    source: "Prospector 직업"
+    icon: GLOWSTONE_DUST
+    description: ["주변 광석을 벽 너머로 빛나게 표시합니다.", "(자신에게만 보임)"]
+    requires: {profession: [prospector]}
+    cooldown: [40, 32, 25]
+    mana: [15, 15, 15]
+    params: {radius: [8, 10, 12], duration: [8, 10, 12]}
+  efficient_mining:
+    name: Efficient Mining
+    korean: 효율적 채광
+    type: PASSIVE
+    acquire: AUTO
+    source: "채광 숙련도 6"
+    icon: GOLDEN_PICKAXE
+    description: ["곡괭이를 들면 성급함, 확률적으로 내구도 보존."]
+    requires: {proficiency: {MINING: 6}}
+    params: {durability-save: [0.15, 0.25, 0.35]}
+    passive-stats: {xp_mining: [0.05, 0.08, 0.12]}
+  field_cooking:
+    name: Field Cooking
+    korean: 야전 요리
+    type: UTILITY
+    acquire: AUTO
+    source: "생존 숙련도 5 또는 Herbalist 직업"
+    icon: CAMPFIRE
+    description: ["화로 없이 가방 속 날음식을 즉시 조리합니다."]
+    requires: {proficiency: {SURVIVAL: 5}}
+    cooldown: [60, 45, 30]
+    mana: [10, 8, 6]
+    params: {amount: [8, 16, 32]}
+  tracking:
+    name: Tracking
+    korean: 추적
+    type: UTILITY
+    acquire: AUTO
+    source: "Hunter 직업"
+    icon: LEAD
+    description: ["주변 생물을 발광시키고 종류와 거리를 알려줍니다."]
+    requires: {profession: [hunter]}
+    cooldown: [30, 25, 20]
+    mana: [8, 8, 8]
+    params: {radius: [24, 32, 40], duration: [8, 10, 12]}
+  treasure_instinct:
+    name: Treasure Instinct
+    korean: 보물 본능
+    type: PASSIVE
+    acquire: AUTO
+    source: "Treasure Hunter 직업 또는 구조물 3곳 발견"
+    icon: GOLD_INGOT
+    description: ["보물 상자에서 추가 전리품을 얻을 확률이 오릅니다."]
+    requires: {stats: {structures_found: 3}}
+    passive-stats: {loot_bonus_chance: [0.08, 0.12, 0.18]}
+  quick_harvest:
+    name: Quick Harvest
+    korean: 신속 수확
+    type: ACTIVE
+    acquire: AUTO
+    source: "Farmer 직업"
+    icon: GOLDEN_HOE
+    description: ["주변의 다 자란 작물을 한 번에 수확하고 다시 심습니다."]
+    requires: {profession: [farmer]}
+    cooldown: [15, 12, 10]
+    mana: [6, 6, 6]
+    params: {radius: [2, 3, 4]}
+  timber:
+    name: Timber
+    korean: 벌채
+    type: ACTIVE
+    acquire: AUTO
+    source: "벌목 숙련도 5"
+    icon: IRON_AXE
+    description: ["다음으로 베는 나무가 통째로 쓰러집니다."]
+    requires: {proficiency: {WOODCUTTING: 5}}
+    cooldown: [30, 25, 20]
+    mana: [6, 6, 6]
+    params: {max-logs: [32, 64, 96]}
+  anglers_luck:
+    name: Angler's Luck
+    korean: 강태공의 행운
+    type: PASSIVE
+    acquire: AUTO
+    source: "낚시 숙련도 4"
+    icon: FISHING_ROD
+    description: ["낚시할 때 보물을 낚을 확률이 오릅니다."]
+    requires: {proficiency: {FISHING: 4}}
+    passive-stats: {fish_treasure_chance: [0.06, 0.1, 0.15]}
+  second_wind:
+    name: Second Wind
+    korean: 재기
+    type: PASSIVE
+    acquire: POINTS
+    icon: RABBIT_FOOT
+    description: ["자연 회복 속도가 빨라집니다."]
+    requires: {level: 6, proficiency: {SURVIVAL: 3}}
+    passive-stats: {regen_bonus: [0.1, 0.15, 0.2]}
+  battle_focus:
+    name: Battle Focus
+    korean: 전투 집중
+    type: PASSIVE
+    acquire: POINTS
+    icon: IRON_CHESTPLATE
+    description: ["근접 피해와 치명타 확률이 상승합니다."]
+    requires: {level: 4, proficiency: {COMBAT: 3}}
+    passive-stats: {melee_damage: [0.05, 0.08, 0.12], crit_chance: [0.01, 0.02, 0.03]}
+  arcane_attunement:
+    name: Arcane Attunement
+    korean: 비전 조율
+    type: PASSIVE
+    acquire: POINTS
+    icon: AMETHYST_CLUSTER
+    description: ["최대 마나와 주문 위력이 상승합니다."]
+    requires: {level: 4, attributes: {INT: 3}}
+    passive-stats: {mana_max: [15, 25, 40], spell_power: [0.05, 0.08, 0.12]}

@@ -1,0 +1,7 @@
+build/
+.gradle/
+run/
+bot-test/node_modules/
+bot-test/package-lock.json
+bot-test/snapshot.json
+bot-test/result-*.json

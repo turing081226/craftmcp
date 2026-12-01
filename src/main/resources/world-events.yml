@@ -1,0 +1,115 @@
+# World events. scope: GLOBAL (whole server) or LOCAL (location based). Rewards are scaled by contribution.
+auto:
+  enabled: true
+  interval-minutes: 15
+  chance: 0.6
+max-concurrent: 2
+
+events:
+  meteor_fall:
+    name: "☄ 운석 낙하"
+    scope: LOCAL
+    icon: MAGMA_BLOCK
+    weight: 3
+    duration-seconds: 420
+    description: ["하늘에서 운석이 떨어집니다.", "운석 핵을 채집해 희귀한 파편을 얻으세요."]
+    params: {min-distance: 30, max-distance: 60, max-claims: 6}
+    loot: ["IRON_INGOT:4", "GOLD_INGOT:2", "DIAMOND:1", "OBSIDIAN:2"]
+    rewards:
+      participant: {xp: 150, gold: 60, proficiency: {MINING: 40}}
+  treasure_hunt:
+    name: "✦ 보물 사냥"
+    scope: LOCAL
+    icon: CHEST
+    weight: 3
+    duration-seconds: 600
+    description: ["숨겨진 보물 상자를 가장 먼저 찾으세요.", "액션바의 온도 힌트를 따라가세요."]
+    params: {min-distance: 60, max-distance: 120}
+    loot: ["DIAMOND:2", "EMERALD:4", "GOLDEN_APPLE:1", "ENDER_PEARL:2", "NAME_TAG:1", "EXPERIENCE_BOTTLE:6"]
+    rewards:
+      participant: {xp: 80, proficiency: {EXPLORATION: 30}}
+      winner: {xp: 300, gold: 300, reputation: {FAME: 8}}
+  caravan:
+    name: "🐪 떠돌이 캐러밴"
+    scope: LOCAL
+    icon: EMERALD
+    weight: 2
+    duration-seconds: 600
+    description: ["희귀품을 할인 판매하는 캐러밴이 잠시 들릅니다."]
+    params: {min-distance: 8, max-distance: 16}
+    rewards:
+      participant: {xp: 40, proficiency: {TRADING: 30}}
+  monster_hunt:
+    name: "⚔ 몬스터 사냥"
+    scope: GLOBAL
+    icon: IRON_SWORD
+    weight: 3
+    duration-seconds: 600
+    description: ["서버 전체가 힘을 합쳐 적대 몹을 처치하세요."]
+    params: {kills-per-player: 15, min-goal: 10, max-goal: 80}
+    rewards:
+      participant: {xp: 250, gold: 120, proficiency: {COMBAT: 60}, reputation: {HONOR: 3}}
+  supply_drop:
+    name: "📦 보급품 투하"
+    scope: LOCAL
+    icon: BARREL
+    weight: 3
+    duration-seconds: 300
+    description: ["하늘에서 보급 상자가 떨어집니다. 선착순 5명!"]
+    params: {min-distance: 20, max-distance: 45, max-claims: 5, loot-rolls: 3}
+    loot: ["BREAD:8", "COOKED_BEEF:6", "IRON_INGOT:6", "ARROW:32", "TORCH:32", "GOLDEN_CARROT:6", "wildbound:mana_tonic:2", "EXPERIENCE_BOTTLE:4"]
+    rewards:
+      participant: {xp: 60, gold: 40}
+  double_harvest:
+    name: "🌾 풍년 축제"
+    scope: GLOBAL
+    icon: HAY_BLOCK
+    weight: 2
+    duration-seconds: 600
+    description: ["농사·벌목·낚시 경험치 2배, 작물 수확량 증가."]
+    params: {multiplier: 2.0}
+    rewards:
+      participant: {xp: 100, gold: 50}
+  ancient_ruins:
+    name: "🏛 고대 유적"
+    scope: LOCAL
+    icon: CHISELED_STONE_BRICKS
+    weight: 2
+    duration-seconds: 720
+    description: ["고대 유적이 드러났습니다.", "수호자를 쓰러뜨리고 유물을 회수하세요."]
+    params: {min-distance: 35, max-distance: 70, guardians: 3, health-multiplier: 2.5}
+    rewards:
+      participant: {xp: 250, gold: 100, proficiency: {COMBAT: 40, EXPLORATION: 40}}
+      winner: {xp: 300, gold: 200, reputation: {FAME: 10}}
+  bounty_target:
+    name: "☠ 현상수배범"
+    scope: LOCAL
+    icon: TARGET
+    weight: 2
+    duration-seconds: 600
+    description: ["악명 높은 도적이 나타났습니다. 처치하면 현상금!"]
+    params: {min-distance: 25, max-distance: 50, health: 80}
+    rewards:
+      participant: {xp: 150, gold: 80, reputation: {HONOR: 3}}
+      winner: {xp: 400, gold: 500, reputation: {HONOR: 15, FAME: 10}}
+  eclipse:
+    name: "🌑 일식"
+    scope: GLOBAL
+    icon: BLACK_CONCRETE
+    weight: 1
+    duration-seconds: 300
+    description: ["주문 위력 +25% (그림자 +50%), 마나 재생 2배,", "적대 몹 처치 경험치 1.5배."]
+    params: {kill-multiplier: 1.5}
+    rewards:
+      participant: {xp: 120, mastery-xp: 40}
+  lost_expedition:
+    name: "🧭 실종된 탐사대"
+    scope: LOCAL
+    icon: FILLED_MAP
+    weight: 2
+    duration-seconds: 720
+    description: ["실종된 탐사대원을 찾아 구조하세요."]
+    params: {min-distance: 60, max-distance: 120}
+    rewards:
+      participant: {xp: 100, proficiency: {EXPLORATION: 40}}
+      winner: {xp: 350, gold: 250, reputation: {FAME: 15, HONOR: 5}}

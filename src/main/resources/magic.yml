@@ -1,0 +1,163 @@
+# Magic. INT -> max mana / spell power; WIL -> mana regen / stability (fizzle protection).
+pvp: false
+fizzle-chance-per-missing-wil: 0.08
+
+mastery:
+  xp-per-cast: 6            # multiplied by spell tier
+  curve-base: 40
+  curve-exponent: 1.4
+  max-level: 20
+  power-per-level: 0.03     # +3% spell power per mastery level of that school
+
+# Hold a catalyst in the off hand for bonus spell power.
+catalysts:
+  AMETHYST_SHARD: {school: ANY, power: 0.10}
+  LAPIS_LAZULI: {school: ARCANE, power: 0.15}
+  BLAZE_POWDER: {school: FIRE, power: 0.25}
+  BLUE_ICE: {school: FROST, power: 0.25}
+  GLOW_BERRIES: {school: NATURE, power: 0.2}
+  LIGHTNING_ROD: {school: STORM, power: 0.25}
+  ECHO_SHARD: {school: SHADOW, power: 0.3}
+  GLOWSTONE_DUST: {school: RADIANCE, power: 0.2}
+  "wildbound:meteorite_fragment": {school: FIRE, power: 0.35}
+  "wildbound:ancient_relic": {school: ANY, power: 0.3}
+
+spells:
+  arcane_bolt:
+    name: Arcane Bolt
+    korean: 비전 화살
+    school: ARCANE
+    tier: 1
+    icon: AMETHYST_SHARD
+    mana: 10
+    cooldown: 1.2
+    learn: AUTO
+    requires: {attributes: {INT: 2}}
+    description: ["벽에 막히는 비전 탄환을 발사합니다."]
+    params: {damage: 6, range: 30, speed: 1.6}
+  blink:
+    name: Blink
+    korean: 점멸
+    school: ARCANE
+    tier: 2
+    icon: ENDER_PEARL
+    mana: 20
+    cooldown: 8
+    stability: 3
+    learn: RESEARCH
+    requires: {attributes: {INT: 4}, level: 4}
+    mastery-required: 2
+    research: {gold: 200, items: ["ENDER_PEARL:2", "LAPIS_LAZULI:8"]}
+    description: ["바라보는 방향으로 순간이동합니다.", "벽, 용암, 공중 등 위험 지점은 자동으로 피합니다."]
+    params: {range: 10}
+  fireburst:
+    name: Fireburst
+    korean: 화염 폭발
+    school: FIRE
+    tier: 2
+    icon: FIRE_CHARGE
+    mana: 22
+    cooldown: 5
+    stability: 2
+    learn: RESEARCH
+    requires: {attributes: {INT: 3}, level: 3}
+    research: {gold: 150, items: ["BLAZE_POWDER:4", "COAL:8"]}
+    description: ["조준 지점에서 폭발하는 화염구. 블록은 파괴하지 않습니다."]
+    params: {damage: 7, radius: 3, range: 20, burn-ticks: 60}
+  frost_nova:
+    name: Frost Nova
+    korean: 서리 고리
+    school: FROST
+    tier: 2
+    icon: PACKED_ICE
+    mana: 25
+    cooldown: 10
+    stability: 3
+    learn: RESEARCH
+    requires: {attributes: {INT: 4, WIL: 2}, level: 4}
+    research: {gold: 180, items: ["SNOWBALL:16", "ICE:4"]}
+    description: ["주변 적에게 피해를 주고 크게 둔화시킵니다."]
+    params: {damage: 4, radius: 5, slow-seconds: 3}
+  natures_embrace:
+    name: Nature's Embrace
+    korean: 자연의 품
+    school: NATURE
+    tier: 2
+    icon: FLOWERING_AZALEA
+    mana: 28
+    cooldown: 15
+    stability: 2
+    learn: NPC
+    requires: {attributes: {INT: 2, WIL: 2}}
+    description: ["자신과 주변 플레이어를 서서히 치유합니다.", "치유량 상한 있음. 약초상에게서 배웁니다."]
+    params: {heal: 8, max-heal: 14, radius: 6}
+  chain_lightning:
+    name: Chain Lightning
+    korean: 연쇄 번개
+    school: STORM
+    tier: 3
+    icon: LIGHTNING_ROD
+    mana: 35
+    cooldown: 9
+    stability: 5
+    learn: RESEARCH
+    requires: {attributes: {INT: 6, WIL: 3}, level: 6}
+    mastery-required: 3
+    research: {gold: 400, items: ["COPPER_INGOT:12", "LAPIS_LAZULI:16"]}
+    description: ["조준한 적에게서 최대 4명까지 튀는 번개."]
+    params: {damage: 7, jumps: 4, decay: 0.75, range: 20, hop-range: 6}
+  stoneskin:
+    name: Stoneskin
+    korean: 돌 피부
+    school: EARTH
+    tier: 1
+    icon: COBBLESTONE
+    mana: 18
+    cooldown: 20
+    learn: RESEARCH
+    requires: {attributes: {INT: 2, VIT: 3}}
+    research: {gold: 120, items: ["COBBLESTONE:32", "IRON_INGOT:2"]}
+    description: ["피부를 바위처럼 단단하게 만들어 저항과 흡수를 얻습니다."]
+    params: {seconds: 8, amplifier: 1}
+  radiant_pulse:
+    name: Radiant Pulse
+    korean: 광휘의 파동
+    school: RADIANCE
+    tier: 2
+    icon: GLOWSTONE_DUST
+    mana: 26
+    cooldown: 12
+    stability: 3
+    learn: QUEST
+    requires: {attributes: {INT: 3, WIL: 3}}
+    description: ["언데드에게 큰 피해, 아군은 치유하고 해로운 효과를 정화합니다.", "퀘스트 '빛을 지키는 자'의 보상."]
+    params: {radius: 7, undead-damage: 9, heal: 3}
+  shadow_step:
+    name: Shadow Step
+    korean: 그림자 걸음
+    school: SHADOW
+    tier: 3
+    icon: INK_SAC
+    mana: 30
+    cooldown: 12
+    stability: 4
+    learn: RESEARCH
+    requires: {attributes: {INT: 4, DEX: 4}, level: 6}
+    research: {gold: 350, items: ["INK_SAC:8", "ENDER_PEARL:1"]}
+    description: ["조준한 적의 등 뒤로 이동해 기습하고 잠시 투명해집니다."]
+    params: {range: 15, damage: 4, invis-seconds: 3}
+  meteor_strike:
+    name: Meteor Strike
+    korean: 유성 낙하
+    school: FIRE
+    tier: 4
+    icon: MAGMA_BLOCK
+    mana: 60
+    cooldown: 30
+    stability: 8
+    learn: RESEARCH
+    requires: {attributes: {INT: 10}, level: 10}
+    mastery-required: 5
+    research: {gold: 1500, items: ["wildbound:meteorite_fragment:3", "BLAZE_ROD:4"]}
+    description: ["고급 주문. 조준 지점에 유성을 떨어뜨립니다.", "운석 파편과 높은 화염 숙달이 필요합니다."]
+    params: {damage: 16, radius: 4, range: 30}

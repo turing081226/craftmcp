@@ -1,0 +1,118 @@
+name: Wildbound
+version: '${version}'
+main: local.craftmcp.wildbound.WildboundPlugin
+api-version: '1.20'
+description: Vanilla-survival RPG - growth, professions, skills, magic, quests, economy, guilds and world events.
+authors: [craftmcp]
+
+commands:
+  menu:
+    description: Wildbound 메인 메뉴
+    aliases: [wb, wildbound, rpgmenu]
+    permission: wildbound.use
+  profile:
+    description: 캐릭터 정보
+    aliases: [character, char]
+    usage: /profile [player]
+    permission: wildbound.use
+  stats:
+    description: 능력치 투자 / 통계
+    aliases: [attributes, attr]
+    usage: /stats [add <STR|DEX|VIT|INT|PER|WIL> [n] | reset | list]
+    permission: wildbound.use
+  skills:
+    description: 스킬 트리
+    aliases: [skill]
+    usage: /skills [learn|use|bind|unbind|info <skill>]
+    permission: wildbound.use
+  cast:
+    description: 주문/스킬 시전
+    usage: /cast [spell|skill]
+    permission: wildbound.use
+  spells:
+    description: 마법서
+    aliases: [magic, spellbook]
+    usage: /spells [research|bind <spell> | list]
+    permission: wildbound.use
+  profession:
+    description: 직업
+    aliases: [professions, job, jobs]
+    usage: /profession [accept|decline|leave|primary <id> | list]
+    permission: wildbound.use
+  traits:
+    description: 특성
+    aliases: [trait]
+    usage: /traits [toggle <id>]
+    permission: wildbound.use
+  quests:
+    description: 퀘스트 메뉴
+    permission: wildbound.use
+  quest:
+    description: 퀘스트 명령어
+    usage: /quest [list|accept|abandon|info <id>]
+    permission: wildbound.use
+  journal:
+    description: 탐험 일지
+    aliases: [discoveries]
+    permission: wildbound.use
+  achievements:
+    description: 업적
+    aliases: [ach]
+    permission: wildbound.use
+  reputation:
+    description: 평판
+    aliases: [rep]
+    permission: wildbound.use
+  balance:
+    description: 소지금
+    aliases: [bal, gold, money]
+    usage: /balance [menu|history|pay <player> <amount>]
+    permission: wildbound.use
+  pay:
+    description: 송금
+    usage: /pay <player> <amount>
+    permission: wildbound.use
+  mail:
+    description: 우편함
+    aliases: [mailbox]
+    permission: wildbound.use
+  market:
+    description: 플레이어 시장
+    aliases: [shop]
+    usage: /market [sell <price> | buy <id> | cancel <id> | search <query> | list]
+    permission: wildbound.use
+  auction:
+    description: 경매장
+    aliases: [ah]
+    usage: /auction [sell <start> [buyout] | bid <id> <amount> | buyout <id> | cancel <id> | list]
+    permission: wildbound.use
+  trade:
+    description: 플레이어 거래
+    usage: /trade <player> | accept [player] | deny
+    permission: wildbound.use
+  guild:
+    description: 길드
+    aliases: [g, guilds]
+    usage: /guild [create|invite|accept|deny|leave|kick|promote|demote|transfer|deposit|withdraw|storage|c|info|list|disband]
+    permission: wildbound.use
+  leaderboard:
+    description: 랭킹
+    aliases: [top, lb, ranking]
+    usage: /leaderboard [level|gold|quests|achievements|discoveries|playtime]
+    permission: wildbound.use
+  settings:
+    description: 개인 설정
+    permission: wildbound.use
+  rpg:
+    description: Wildbound 관리자 명령어
+    aliases: [wbadmin]
+    usage: /rpg help
+    permission: wildbound.admin
+
+permissions:
+  wildbound.use:
+    description: Wildbound 기본 기능 사용
+    default: true
+  wildbound.admin:
+    description: Wildbound 관리자 기능
+    default: op

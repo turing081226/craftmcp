@@ -1,0 +1,252 @@
+# Data-driven quests.
+# type: STORY DAILY WEEKLY EXPLORATION PROFESSION CONTRACT CHALLENGE HIDDEN GUILD
+# objective types: any activity (MINE, KILL, HARVEST, FISH, CRAFT, SMELT, BUILD, EXPLORE, BIOME, DEPTH, DISCOVER, LOOT,
+#   VILLAGER_TRADE, NPC_SALE, BREED, TAME, SURVIVE_NIGHT, CAST, SKILL, QUEST, INTERACT, PICKUP/COLLECT, EVENT ...) or DELIVER (items to the turn-in NPC)
+# target patterns: "*", exact id, "#tag", "PREFIX*", "*SUFFIX", alternatives with "|"
+max-active: 8
+daily-board-size: 3
+weekly-board-size: 2
+
+quests:
+  # ---------------- Story / tutorial ----------------
+  welcome_to_wildbound:
+    name: "Wildbound에 오신 것을 환영합니다"
+    type: STORY
+    description: ["이 세계에서는 무엇을 하든 성장합니다.", "NPC와 대화하고 주변을 둘러보세요."]
+    objectives:
+      - {type: INTERACT, target: "*", amount: 1, description: "아무 NPC와 대화하기"}
+      - {type: EXPLORE, target: "*", amount: 3, description: "새로운 지역 3곳 탐험"}
+    rewards: {xp: 80, gold: 50, skill-points: 1, message: "&e/menu → 스킬에서 스킬 포인트를 사용해 보세요!"}
+  arcane_initiation:
+    name: "비전 입문"
+    type: STORY
+    description: ["지능(INT)이 마법의 문을 열었습니다.", "Arcane Bolt를 시전해 보세요. (Shift+F 또는 /cast arcane_bolt)"]
+    requires: {spells: [arcane_bolt]}
+    objectives:
+      - {type: CAST, target: "arcane_bolt", amount: 5, description: "Arcane Bolt 5회 시전"}
+    rewards: {xp: 120, gold: 80, mastery-xp: 60, items: ["wildbound:mana_tonic:2"]}
+  prospectors_survey:
+    name: "탐광 조사"
+    type: PROFESSION
+    description: ["광맥을 찾아 광석을 캐 보세요."]
+    objectives:
+      - {type: MINE, target: "#ores", amount: 10, description: "광석 10개 채굴"}
+    rewards: {xp: 150, gold: 120, proficiency: {MINING: 60}}
+  keeper_of_light:
+    name: "빛을 지키는 자"
+    type: STORY
+    giver: innkeeper
+    turn-in: innkeeper
+    description: ["밤마다 마을을 위협하는 언데드를 물리치고", "무사히 아침을 맞이하세요."]
+    requires: {level: 5}
+    objectives:
+      - {type: KILL, target: "#undead", amount: 15, description: "언데드 15마리 처치"}
+      - {type: SURVIVE_NIGHT, target: "*", amount: 1, description: "밤 하나를 살아서 넘기기"}
+    rewards: {xp: 600, gold: 300, spells: [radiant_pulse], reputation: {FAME: 10, HONOR: 10}}
+
+  # ---------------- Exploration (Explorer NPC) ----------------
+  into_the_wild:
+    name: "미지의 세계로"
+    type: EXPLORATION
+    giver: explorer
+    turn-in: explorer
+    description: ["지도 밖으로 나가 새로운 땅을 밟아 보게."]
+    objectives:
+      - {type: EXPLORE, target: "*", amount: 8, description: "새로운 지역 8곳 탐험"}
+      - {type: BIOME, target: "*", amount: 2, description: "새로운 생물군계 2곳 발견"}
+    rewards: {xp: 220, gold: 120, reputation: {FAME: 5}, npc-relation: {explorer: 10}}
+  deep_descent:
+    name: "심연으로의 하강"
+    type: EXPLORATION
+    giver: explorer
+    turn-in: explorer
+    description: ["심층암 아래 깊은 곳까지 내려가 보게. Y -32 아래."]
+    requires: {level: 3}
+    objectives:
+      - {type: DEPTH, target: "DEPTH_32", amount: 1, description: "Y -32 이하 도달"}
+      - {type: MINE, target: "DEEPSLATE*", amount: 20, description: "심층암 계열 블록 20개 채굴"}
+    rewards: {xp: 300, gold: 180, proficiency: {EXPLORATION: 80, MINING: 40}}
+  cartographers_request:
+    name: "지도 제작자의 부탁"
+    type: EXPLORATION
+    giver: explorer
+    turn-in: explorer
+    description: ["구조물 두 곳을 찾아 그 안의 상자를 열어 보게."]
+    requires: {level: 5}
+    objectives:
+      - {type: DISCOVER, target: "STRUCTURE:*", amount: 2, description: "구조물 2곳 발견"}
+    rewards: {xp: 450, gold: 250, reputation: {FAME: 10}, items: ["wildbound:explorer_ration:3"]}
+
+  # ---------------- Profession / NPC work ----------------
+  blacksmith_ore_order:
+    name: "대장간 주문서"
+    type: PROFESSION
+    giver: blacksmith
+    turn-in: blacksmith
+    description: ["철괴가 부족하네. 16개만 구해다 주게."]
+    objectives:
+      - {type: DELIVER, target: "IRON_INGOT", amount: 16, description: "철괴 16개 전달"}
+    rewards: {xp: 200, gold: 220, reputation: {TRUST: 5}, npc-relation: {blacksmith: 15}}
+  herb_gathering:
+    name: "약초 채집"
+    type: PROFESSION
+    giver: herbalist
+    turn-in: herbalist
+    description: ["꽃과 작물을 모아 주면 약을 만들 수 있어요."]
+    objectives:
+      - {type: PICKUP, target: "#flowers", amount: 8, description: "꽃 8송이 줍기"}
+      - {type: HARVEST, target: "*", amount: 16, description: "작물 16개 수확"}
+    rewards: {xp: 180, gold: 120, proficiency: {FARMING: 50}, npc-relation: {herbalist: 15}}
+  merchant_supply_run:
+    name: "[계약] 밀 납품"
+    type: CONTRACT
+    giver: merchant
+    turn-in: merchant
+    time-limit-minutes: 30
+    description: ["30분 안에 밀 32개를 납품하는 계약입니다.", "계약을 어기면 명예가 떨어집니다."]
+    objectives:
+      - {type: DELIVER, target: "WHEAT", amount: 32, description: "밀 32개 전달"}
+    rewards: {xp: 150, gold: 180, reputation: {TRUST: 8, HONOR: 3}}
+    fail-penalty: {reputation: {HONOR: -5}}
+  bounty_undead:
+    name: "[계약] 언데드 소탕"
+    type: CONTRACT
+    giver: bounty_hunter
+    turn-in: bounty_hunter
+    time-limit-minutes: 20
+    description: ["20분 안에 언데드 15마리를 처치하라."]
+    objectives:
+      - {type: KILL, target: "#undead", amount: 15, description: "언데드 15마리 처치"}
+    rewards: {xp: 300, gold: 260, reputation: {HONOR: 10}}
+    fail-penalty: {reputation: {HONOR: -8}}
+  bounty_spiders:
+    name: "[계약] 거미 퇴치"
+    type: CONTRACT
+    giver: bounty_hunter
+    turn-in: bounty_hunter
+    time-limit-minutes: 20
+    description: ["창고를 습격하는 거미들을 처리해 주게."]
+    objectives:
+      - {type: KILL, target: "SPIDER|CAVE_SPIDER", amount: 8, description: "거미 8마리 처치"}
+    rewards: {xp: 200, gold: 160, reputation: {HONOR: 6}}
+    fail-penalty: {reputation: {HONOR: -4}}
+  elite_contract:
+    name: "[계약] 정예 사냥"
+    type: CONTRACT
+    giver: bounty_hunter
+    turn-in: bounty_hunter
+    time-limit-minutes: 40
+    description: ["명예로운 사냥꾼에게만 맡기는 일이다."]
+    requires: {level: 8, reputation: {HONOR: 20}}
+    objectives:
+      - {type: KILL, target: "ENDERMAN|BLAZE|WITCH|EVOKER|VINDICATOR", amount: 5, description: "정예 적 5마리 처치"}
+    rewards: {xp: 900, gold: 600, reputation: {HONOR: 15, FAME: 10}}
+    fail-penalty: {reputation: {HONOR: -10}}
+  collector_curiosities:
+    name: "수집가의 진귀품"
+    type: CHALLENGE
+    giver: collector
+    turn-in: collector
+    description: ["하늘에서 떨어진 돌... 운석 파편 3개를 가져오게.", "(월드 이벤트 '운석 낙하'에서 획득)"]
+    objectives:
+      - {type: DELIVER, target: "wildbound:meteorite_fragment", amount: 3, description: "운석 파편 3개 전달"}
+    rewards: {xp: 500, gold: 600, reputation: {FAME: 15}}
+
+  # ---------------- Guild ----------------
+  guild_charter:
+    name: "길드 헌장 - 거점 건설"
+    type: GUILD
+    giver: guildmaster
+    turn-in: guildmaster
+    description: ["길드의 거점을 세우세요. 길드 경험치를 얻습니다."]
+    requires: {guild: true}
+    objectives:
+      - {type: BUILD, target: "*", amount: 100, description: "블록 100개 설치"}
+    rewards: {xp: 200, gold: 100, guild-xp: 300}
+  guild_hunt:
+    name: "길드 토벌"
+    type: GUILD
+    description: ["길드의 이름으로 몬스터를 토벌하세요."]
+    requires: {guild: true}
+    repeatable: true
+    cooldown-hours: 20
+    objectives:
+      - {type: KILL, target: "#hostile", amount: 30, description: "적대 몹 30마리 처치"}
+    rewards: {xp: 300, guild-xp: 400}
+
+  # ---------------- Daily board ----------------
+  daily_miner:
+    name: "일일: 광부의 하루"
+    type: DAILY
+    objectives: [{type: MINE, target: "#ores", amount: 15, description: "광석 15개 채굴"}]
+    rewards: {xp: 120, gold: 60, proficiency: {MINING: 40}}
+  daily_hunter:
+    name: "일일: 밤의 사냥"
+    type: DAILY
+    objectives: [{type: KILL, target: "#hostile", amount: 12, description: "적대 몹 12마리 처치"}]
+    rewards: {xp: 120, gold: 60, proficiency: {COMBAT: 40}}
+  daily_farmer:
+    name: "일일: 수확의 기쁨"
+    type: DAILY
+    objectives: [{type: HARVEST, target: "*", amount: 32, description: "작물 32개 수확"}]
+    rewards: {xp: 100, gold: 50, proficiency: {FARMING: 40}}
+  daily_angler:
+    name: "일일: 강태공"
+    type: DAILY
+    objectives: [{type: FISH, target: "*", amount: 6, description: "물고기 6마리 낚기"}]
+    rewards: {xp: 100, gold: 60, proficiency: {FISHING: 40}}
+  daily_lumber:
+    name: "일일: 나무꾼"
+    type: DAILY
+    objectives: [{type: WOODCUT, target: "*", amount: 32, description: "원목 32개 벌목"}]
+    rewards: {xp: 100, gold: 50, proficiency: {WOODCUTTING: 40}}
+  daily_explorer:
+    name: "일일: 정찰 임무"
+    type: DAILY
+    objectives: [{type: EXPLORE, target: "*", amount: 6, description: "새 지역 6곳 탐험"}]
+    rewards: {xp: 120, gold: 60, proficiency: {EXPLORATION: 40}}
+  daily_trader:
+    name: "일일: 장터의 하루"
+    type: DAILY
+    objectives: [{type: NPC_SALE, target: "*", amount: 5, description: "NPC에게 물품 5묶음 판매"}]
+    rewards: {xp: 100, gold: 40, reputation: {TRUST: 3}, proficiency: {TRADING: 40}}
+
+  # ---------------- Weekly board ----------------
+  weekly_adventurer:
+    name: "주간: 모험가의 일주일"
+    type: WEEKLY
+    objectives: [{type: QUEST, target: "*", amount: 5, description: "퀘스트 5개 완료"}]
+    rewards: {xp: 800, gold: 500, skill-points: 1}
+  weekly_slayer:
+    name: "주간: 학살자"
+    type: WEEKLY
+    objectives: [{type: KILL, target: "#hostile", amount: 80, description: "적대 몹 80마리 처치"}]
+    rewards: {xp: 700, gold: 400, reputation: {HONOR: 5}}
+  weekly_builder:
+    name: "주간: 건축가"
+    type: WEEKLY
+    objectives: [{type: BUILD, target: "*", amount: 500, description: "블록 500개 설치"}]
+    rewards: {xp: 600, gold: 300, proficiency: {BUILDING: 150}}
+
+  # ---------------- Hidden (auto-start on trigger) ----------------
+  hidden_ancient_secrets:
+    name: "고대의 비밀"
+    type: HIDDEN
+    trigger: "DISCOVER:STRUCTURE:*"
+    description: ["구조물 깊숙한 곳에서 오래된 기록을 발견했다.", "더 많은 보물 상자를 찾아보자."]
+    objectives: [{type: LOOT, target: "*", amount: 3, description: "보물 상자 3개 열기"}]
+    rewards: {xp: 400, gold: 250, reputation: {FAME: 10}}
+  hidden_star_touched:
+    name: "별에 닿은 자"
+    type: HIDDEN
+    trigger: "MINE:METEORITE"
+    description: ["운석의 힘이 몸에 스며든다...", "마법을 시전해 그 힘을 다스려라."]
+    objectives: [{type: CAST, target: "*", amount: 5, description: "주문 5회 시전"}]
+    rewards: {xp: 300, gold: 200, mastery-xp: 120}
+  hidden_night_walker:
+    name: "밤을 걷는 자"
+    type: HIDDEN
+    trigger: "SURVIVE_NIGHT:*"
+    description: ["첫 밤을 넘겼다. 어둠은 생각보다 많은 것을 숨기고 있다."]
+    objectives: [{type: KILL, target: "#hostile", amount: 10, description: "적대 몹 10마리 처치"}]
+    rewards: {xp: 250, gold: 150, proficiency: {SURVIVAL: 60}}
