@@ -14,6 +14,9 @@ CraftMCP의 버전별 변경 사항입니다.
 - 디버거: JDWP 연결, 중단점, 스택·변수 조회, 재개 (8개)
 - 화면·게임 조작: 화면 캡처 5개, 게임 창 포커스·입력 3개 (Windows)
 
-### 예제 플러그인
+### 저장소
 
-- Wildbound (서바이벌 RPG), MobMorph, BlazeFireball, WeightMovement, 디버거 샘플
+- `release` 브랜치는 MCP 서버만 담습니다. 예제·실험 플러그인은 이력을 유지한 채 `plugin/wildbound`, `plugin/mob-morph`, `plugin/marvel-heroes`, `plugin/blaze-fireball`, `plugin/weight-movement` 브랜치로 분리했습니다.
+- 재배포할 수 없는 Paper·Mojang JAR와 로컬 빌드 산출물, 내부 작업 기록 문서를 제거했습니다.
+- 문서를 8개로 정리하고 형식을 통일했습니다.
+- GitHub Actions 시험(`ci.yml`)을 추가했습니다.

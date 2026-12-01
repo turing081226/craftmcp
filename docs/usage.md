@@ -56,7 +56,7 @@ AI가 상황에 맞는 도구를 고르므로 이름을 외울 필요는 없습�
 
 `build_plugin` → `deploy_plugin`(→ `get_job`으로 완료 확인) → `get_plugin_status` →
 `run_game_chat_command("/give @s blaze_rod")` → `send_game_input`(우클릭) → `capture_game_view` 순서로 진행됩니다.
-플러그인 설명은 [BlazeFireball](../plugin_template/blaze_fireball/README.md)을 보세요.
+BlazeFireball 플러그인은 `plugin/blaze-fireball` 브랜치에 있습니다.
 
 ### 움직이며 확인
 

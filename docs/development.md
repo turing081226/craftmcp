@@ -14,10 +14,13 @@ CraftMCP 코드를 수정하거나 기여할 때 필요한 저장소 구조, 시
 | `mcp_server/models/contracts.py` | 공통 결과 형식과 runtime 모델 |
 | `mcp_server/debugger_app.py` | 디버거 전용 진입점 |
 | `debugger_helper/` | JDI 기반 Java 디버거 헬퍼 (Gradle) |
-| `plugin_template/` | `build_plugin`이 쓰는 Gradle 템플릿과 예제 플러그인 |
+| `plugin_template/` | `build_plugin`이 쓰는 Gradle 템플릿(`build.gradle`, `settings.gradle`, Wrapper, `src/main/resources/plugin.yml`) |
+| `plugin_template/debugger_sample/` | 디버거·RCON 시험용 샘플 플러그인 (디버거 설정의 `debugger-sample` 프로젝트) |
 | `mc_server/` | Paper 서버 실행 스크립트와 `server.properties` 예시 |
 | `tests/` | Python 시험과 실제 Paper 검증 드라이버 |
+| `tests/fixtures/java_debuggee/` | Minecraft 없이 디버거 헬퍼를 시험하는 Java 샘플 |
 | `docs/` | 문서 |
+| `.github/workflows/ci.yml` | GitHub Actions 시험 |
 
 ## 환경 준비
 
@@ -43,7 +46,7 @@ java -version    # 17.x
 도구 등록만 빠르게 확인하려면:
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import asyncio; from mcp_server.server import mcp; print(len(asyncio.run(mcp.list_tools())))"
+.\.venv\Scripts\python.exe -c "import asyncio; from mcp_server.server import mcp; print(len(asyncio.run(mcp.get_tools())))"
 ```
 
 기대 결과는 `29`입니다.
@@ -118,14 +121,31 @@ $env:MC_RCON_PASSWORD = '<비밀번호>'
 Paper·Minecraft 서버 JAR와 Mojang 에셋은 라이선스상 재배포할 수 없으므로 절대 커밋하지 않습니다.
 `git status --short`와 `git check-ignore -v <경로>`로 확인합니다.
 
+## 자동 시험
+
+`.github/workflows/ci.yml`은 push와 pull request마다 Windows에서 다음을 실행합니다. 화면 캡처·게임 입력 시험이 Win32 API를 쓰므로 Windows를 사용합니다.
+
+1. Java 헬퍼 시험과 빌드 (`debugger_helper`)
+2. 디버거 샘플 플러그인 빌드
+3. Python 시험 두 경로 (실제 JDI 시험 포함)
+4. MCP 서버가 도구 29개를 등록하는지 확인
+
+실제 Paper 서버가 필요한 검증 드라이버와 `CRAFTMCP_REAL_BUILD` 시험은 CI에서 실행하지 않습니다.
+
 ## 브랜치
 
 | 브랜치 | 용도 |
 |---|---|
-| `main` | 개발 |
-| `release` | 배포용. 사용자에게 필요한 파일과 문서만 유지합니다. |
+| `main` | 통합 개발. 기본 브랜치입니다. |
+| `release` | 배포용 MCP 서버. 사용자에게 필요한 파일과 문서만 유지합니다. |
+| `plugin/<이름>` | 예제·실험 플러그인 하나. 브랜치 루트가 독립된 Gradle 프로젝트입니다. |
 
-`main`의 변경을 배포할 때는 `release`에서 `git merge main`을 실행합니다. `release`에서 삭제한 파일이 `main`에서 수정되었다면 충돌이 나며, 삭제 쪽을 선택합니다.
+- `main`의 변경을 배포할 때는 `release`에서 `git merge main`을 실행합니다.
+- 플러그인 브랜치는 MCP 코드와 이력을 공유하지 않으므로 `main`·`release`와 병합하지 않습니다.
+- 플러그인 브랜치 이름은 소문자 kebab-case(`plugin/mob-morph`)입니다.
+
+새 플러그인 브랜치는 다음 파일을 갖춥니다: `build.gradle`(또는 `.kts`), `settings.gradle`, Gradle Wrapper(8.14.3), `src/`, `README.md`, `LICENSE`, `.gitignore`, `.gitattributes`, `.github/workflows/build.yml`(`./gradlew build`).
+기존 `plugin/*` 브랜치 하나를 참고해 같은 구성으로 만듭니다.
 
 ## 문서 작성 규칙
 
@@ -140,7 +160,19 @@ Paper·Minecraft 서버 JAR와 Mojang 에셋은 라이선스상 재배포할 수
 - 일회성 검증 기록과 작업 로그는 문서에 남기지 않습니다. 재현 방법만 남깁니다.
 - 문서 끝에 `## 관련 문서`로 연결 문서를 둡니다.
 
-플러그인 README는 다음 순서를 따릅니다: 소개 → 요약 표(서버, 의존 플러그인, 산출물, 권한) → 기능 → 명령어·조작 → 설정 → 빌드와 설치 → 제약 사항.
+README는 다음 순서를 따릅니다. 해당 내용이 없는 절은 "없습니다"라고 짧게 쓰고, 필요한 절(브랜치, 문서 목록 등)은 라이선스 앞에 더 둘 수 있습니다.
+
+| 순서 | 절 | 내용 |
+|---|---|---|
+| 1 | `# 이름` + 소개 | 무엇을 하는지 한두 문장. 플러그인은 요약 표(서버, 의존 플러그인, 산출물, 권한)를 붙입니다. |
+| 2 | `## 주요 기능` | 실제로 구현된 기능만 |
+| 3 | `## 아키텍처` | 구성 요소와 흐름 |
+| 4 | `## 설치` | 요구 사항과 설치 절차 |
+| 5 | `## 설정` | 설정 파일과 키 |
+| 6 | `## 사용법` | 명령어·조작·요청 예시 |
+| 7 | `## 개발 및 테스트` | 빌드·시험 명령, CI |
+| 8 | `## 제약 사항` | 알려진 한계 (선택) |
+| 9 | `## 라이선스` | 라이선스와 관리 브랜치 |
 
 ## 관련 문서
 

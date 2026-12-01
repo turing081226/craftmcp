@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Screen capture and game input call Win32 APIs, so the suite runs on Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install Python dependencies
+        run: uv sync --locked --python 3.12
+
+      - name: Java debugger helper tests
+        run: .\debugger_helper\gradlew.bat -p debugger_helper --no-daemon test jar compileDebuggee compileDebuggeeWithoutVars
+
+      - name: Debugger sample plugin build
+        run: .\plugin_template\debugger_sample\gradlew.bat -p plugin_template/debugger_sample --no-daemon build
+
+      - name: Python tests
+        run: .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Debugger tests (real JDI)
+        run: .\.venv\Scripts\python.exe -m unittest discover -s tests/debugger_python -p "test_*.py" -v
+
+      - name: MCP server registers all tools
+        run: .\.venv\Scripts\python.exe -c "import asyncio; from mcp_server.server import mcp; n = len(asyncio.run(mcp.get_tools())); print(n); assert n == 29, n"
