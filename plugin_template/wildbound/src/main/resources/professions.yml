@@ -1,0 +1,233 @@
+# Dynamic professions. When "requires" is met the profession is OFFERED (accept / decline).
+# stat-bonus is scaled by profession rank; flags enable unique behaviours; xp-from grows rank.
+max-professions: 2
+decline-cooldown-minutes: 30
+
+ranks:
+  Novice: {xp: 0, multiplier: 1.0}
+  Adept: {xp: 300, multiplier: 1.25}
+  Expert: {xp: 1200, multiplier: 1.5}
+  Master: {xp: 4000, multiplier: 2.0}
+
+professions:
+  # ---------------- Combat ----------------
+  warrior:
+    name: Warrior
+    korean: 전사
+    category: COMBAT
+    icon: IRON_SWORD
+    description: ["정면 승부를 즐기는 전투가."]
+    perks: ["근접 피해 +10%", "최대 체력 +2", "스킬 해금: Heavy Strike"]
+    requires: {proficiency: {COMBAT: 5}, attributes: {STR: 3}, stats: {hostiles_killed: 25}}
+    stat-bonus: {melee_damage: 0.10, max_health: 2}
+    unlock-skills: [heavy_strike]
+    xp-from: {KILL: 2}
+  duelist:
+    name: Duelist
+    korean: 결투가
+    category: COMBAT
+    icon: GOLDEN_SWORD
+    description: ["맞지 않고 베는 기술의 달인."]
+    perks: ["치명타 확률 +5%, 치명타 피해 +15%", "회피 +3%", "스킬 해금: Counterattack"]
+    requires: {proficiency: {COMBAT: 6}, attributes: {DEX: 4}, stats: {best_no_damage_streak: 5}}
+    stat-bonus: {crit_chance: 0.05, crit_damage: 0.15, dodge_chance: 0.03}
+    unlock-skills: [counterattack]
+    xp-from: {KILL: 2}
+  defender:
+    name: Defender
+    korean: 수호자
+    category: COMBAT
+    icon: SHIELD
+    description: ["버티고 지키는 것이 곧 승리."]
+    perks: ["받는 피해 -8%", "넉백 저항 +20%", "최대 체력 +4", "스킬 해금: Combat Reflex"]
+    requires: {proficiency: {COMBAT: 5}, attributes: {VIT: 4}, stats: {damage_taken: 300}}
+    stat-bonus: {damage_reduction: 0.08, knockback_resist: 0.2, max_health: 4}
+    unlock-skills: [combat_reflex]
+    xp-from: {KILL: 1.5, LOW_HP_SURVIVE: 10}
+  hunter:
+    name: Hunter
+    korean: 사냥꾼
+    category: COMBAT
+    icon: BOW
+    description: ["야생을 읽고 사냥감을 쫓는다."]
+    perks: ["동물 대상 피해 +25%", "활 피해 +15%", "스킬 해금: Tracking"]
+    requires: {proficiency: {COMBAT: 4}, attributes: {PER: 2}, stats: {animals_killed: 15}}
+    stat-bonus: {animal_damage: 0.25, bow_damage: 0.15}
+    unlock-skills: [tracking]
+    xp-from: {KILL: 2, TAME: 10}
+
+  # ---------------- Exploration ----------------
+  pathfinder:
+    name: Pathfinder
+    korean: 길잡이
+    category: EXPLORATION
+    icon: COMPASS
+    description: ["누구보다 먼저 길을 찾는 자."]
+    perks: ["이동 속도 +5%", "탐험 경험치 +15%", "허기 -10%", "스킬 해금: Trail Sense"]
+    requires: {proficiency: {EXPLORATION: 5}, attributes: {PER: 2}, stats: {cells_explored: 40}}
+    stat-bonus: {move_speed: 0.05, xp_exploration: 0.15, hunger_reduction: 0.1}
+    unlock-skills: [trail_sense]
+    xp-from: {EXPLORE: 5, BIOME: 20, DISCOVER: 10}
+  scout:
+    name: Scout
+    korean: 정찰병
+    category: EXPLORATION
+    icon: SPYGLASS
+    description: ["가볍게, 빠르게, 먼저 본다."]
+    perks: ["이동 속도 +7%", "12블록 미만 낙하 피해 무효", "주변 적대 몹 위치 감지", "스킬 해금: Dash"]
+    requires: {proficiency: {EXPLORATION: 6}, attributes: {DEX: 3}, stats: {distance_traveled: 3000}}
+    stat-bonus: {move_speed: 0.07, fall_damage_reduction: 0.3}
+    flags: [featherfall, scout_sense]
+    unlock-skills: [dash]
+    xp-from: {TRAVEL: 0.05, EXPLORE: 3}
+  treasure_hunter:
+    name: Treasure Hunter
+    korean: 보물 사냥꾼
+    category: EXPLORATION
+    icon: CHEST
+    description: ["모든 상자에는 이야기가 있다."]
+    perks: ["보물 상자 추가 전리품 +15%", "낚시 보물 +5%", "스킬 해금: Treasure Instinct"]
+    requires: {proficiency: {EXPLORATION: 5}, attributes: {PER: 4}, stats: {loot_chests: 5}}
+    stat-bonus: {loot_bonus_chance: 0.15, fish_treasure_chance: 0.05}
+    unlock-skills: [treasure_instinct]
+    xp-from: {LOOT: 25, EVENT: 20}
+  cartographer:
+    name: Cartographer
+    korean: 지도 제작자
+    category: EXPLORATION
+    icon: FILLED_MAP
+    description: ["세상을 기록하는 학자."]
+    perks: ["발견 보상 +50%", "새 지역 측량 시 3G", "탐험 경험치 +10%"]
+    requires: {proficiency: {EXPLORATION: 7}, attributes: {INT: 2}, stats: {biomes_found: 8}}
+    stat-bonus: {discovery_bonus: 0.5, xp_exploration: 0.1}
+    flags: [cartographer]
+    xp-from: {EXPLORE: 6, BIOME: 25}
+
+  # ---------------- Mining ----------------
+  prospector:
+    name: Prospector
+    korean: 탐광꾼
+    category: MINING
+    icon: IRON_PICKAXE
+    description: ["광맥의 숨결을 느낀다."]
+    perks: ["광석 추가 획득 +8%", "채광 경험치 +10%", "스킬 해금: Ore Sense"]
+    requires: {proficiency: {MINING: 5}, attributes: {PER: 3}, stats: {ores_mined: 40}}
+    stat-bonus: {ore_double_chance: 0.08, xp_mining: 0.1}
+    unlock-skills: [ore_sense]
+    xp-from: {MINE: 1}
+  deep_miner:
+    name: Deep Miner
+    korean: 심층 광부
+    category: MINING
+    icon: DEEPSLATE
+    description: ["햇빛보다 횃불이 익숙한 자."]
+    perks: ["Y<0에서 성급함 I + 야간 투시", "채광 경험치 +15%", "받는 피해 -3%", "스킬 해금: Efficient Mining"]
+    requires: {proficiency: {MINING: 6}, attributes: {VIT: 2}, stats: {depth_record: 40, time_deep: 600}}
+    stat-bonus: {xp_mining: 0.15, damage_reduction: 0.03}
+    flags: [deep_miner]
+    unlock-skills: [efficient_mining]
+    xp-from: {MINE: 1, DEPTH: 30}
+  ore_specialist:
+    name: Ore Specialist
+    korean: 광석 전문가
+    category: MINING
+    icon: RAW_GOLD
+    description: ["광석을 다루는 장인."]
+    perks: ["광석 추가 획득 +12%", "35% 확률로 원석 자동 제련"]
+    requires: {proficiency: {MINING: 8}, attributes: {PER: 4}, stats: {ores_mined: 120}}
+    stat-bonus: {ore_double_chance: 0.12}
+    flags: [auto_smelt]
+    xp-from: {MINE: 1.5, SMELT: 1}
+
+  # ---------------- Production ----------------
+  farmer:
+    name: Farmer
+    korean: 농부
+    category: PRODUCTION
+    icon: IRON_HOE
+    description: ["땅을 일구고 계절을 읽는다."]
+    perks: ["작물 추가 수확 +20%", "허기 -10%", "작물 밟아도 훼손 안 됨", "스킬 해금: Quick Harvest"]
+    requires: {proficiency: {FARMING: 5}, stats: {crops_harvested: 80}}
+    stat-bonus: {crop_bonus_chance: 0.2, hunger_reduction: 0.1}
+    flags: [light_footed]
+    unlock-skills: [quick_harvest]
+    xp-from: {HARVEST: 1, PLANT: 0.3, BREED: 3}
+  herbalist:
+    name: Herbalist
+    korean: 약초학자
+    category: PRODUCTION
+    icon: BREWING_STAND
+    description: ["자연의 치유력을 다룬다."]
+    perks: ["물약 지속시간 +30%", "자연 회복 +10%", "주문 마나 -10%", "주문 해금: Nature's Embrace", "스킬 해금: Field Cooking"]
+    requires: {proficiency: {FARMING: 4}, attributes: {INT: 3}, stats: {crops_harvested: 40}}
+    stat-bonus: {potion_duration: 0.3, regen_bonus: 0.1, mana_cost_reduction: 0.1}
+    unlock-skills: [field_cooking]
+    unlock-spells: [natures_embrace]
+    xp-from: {HARVEST: 1, BREW: 5, CAST: 2}
+  blacksmith:
+    name: Blacksmith
+    korean: 대장장이
+    category: PRODUCTION
+    icon: ANVIL
+    description: ["불과 쇠로 도구를 만든다."]
+    perks: ["모루 비용 -30%", "제작한 장비 25% 확률로 내구성 I 부여"]
+    requires: {proficiency: {CRAFTING: 6}, attributes: {STR: 3}, stats: {items_smelted: 64}}
+    stat-bonus: {anvil_discount: 0.3}
+    flags: [blacksmith]
+    xp-from: {CRAFT: 1, SMELT: 0.5, REPAIR: 3}
+  engineer:
+    name: Engineer
+    korean: 기술자
+    category: PRODUCTION
+    icon: REDSTONE
+    description: ["레드스톤으로 세상을 움직인다."]
+    perks: ["레드스톤 부품 제작 시 20% 확률로 추가 생산", "제작 경험치 +15%"]
+    requires: {proficiency: {CRAFTING: 5, BUILDING: 4}, attributes: {INT: 3}}
+    stat-bonus: {xp_crafting: 0.15}
+    flags: [engineer]
+    xp-from: {CRAFT: 1, BUILD: 0.2}
+  artisan:
+    name: Artisan
+    korean: 장인
+    category: PRODUCTION
+    icon: BRICKS
+    description: ["아름다움을 짓는 손."]
+    perks: ["장식 블록 제작 시 20% 확률로 추가 생산", "건축 경험치 +20%"]
+    requires: {proficiency: {BUILDING: 6, CRAFTING: 3}, stats: {blocks_placed: 300}}
+    stat-bonus: {xp_building: 0.2}
+    flags: [artisan]
+    xp-from: {BUILD: 0.5, CRAFT: 0.5}
+
+  # ---------------- Social & Economy ----------------
+  merchant:
+    name: Merchant
+    korean: 상인
+    category: SOCIAL
+    icon: EMERALD
+    description: ["무엇이든 사고판다."]
+    perks: ["NPC 판매가 +12%", "시장 등록 수수료 -50%"]
+    requires: {proficiency: {TRADING: 5}, stats: {npc_sales: 20}}
+    stat-bonus: {npc_sell_bonus: 0.12, market_fee_reduction: 0.5}
+    xp-from: {NPC_SALE: 3, MARKET_SALE: 15}
+  trader:
+    name: Trader
+    korean: 교역가
+    category: SOCIAL
+    icon: EMERALD_BLOCK
+    description: ["마을과 마을을 잇는다."]
+    perks: ["주민 거래 시 마을의 영웅 효과", "교역 경험치 +20%"]
+    requires: {proficiency: {TRADING: 5}, stats: {villager_trades: 20}}
+    stat-bonus: {xp_trading: 0.2}
+    flags: [trader_hero]
+    xp-from: {VILLAGER_TRADE: 4, NPC_PURCHASE: 1}
+  negotiator:
+    name: Negotiator
+    korean: 협상가
+    category: SOCIAL
+    icon: WRITABLE_BOOK
+    description: ["말 한마디로 천 냥 빚을 갚는다."]
+    perks: ["NPC 구매가 -12%", "평판 획득 +25%", "주민 거래 영웅 효과 강화(교역가와 함께)"]
+    requires: {proficiency: {TRADING: 7}, attributes: {WIL: 3}, reputation: {TRUST: 30}}
+    stat-bonus: {npc_buy_discount: 0.12, rep_gain: 0.25}
+    flags: [negotiator]
+    xp-from: {NPC_PURCHASE: 2, QUEST: 20, VILLAGER_TRADE: 2}

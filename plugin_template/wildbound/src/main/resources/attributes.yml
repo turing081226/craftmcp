@@ -1,0 +1,83 @@
+# Attributes: every effect is "per point" and computed centrally (StatCalculator).
+max-per-attribute: 50
+reset-cost-gold: 500
+
+attributes:
+  STR:
+    name: Strength
+    korean: 힘
+    icon: IRON_SWORD
+    description: ["근접 공격과 넉백 저항을 강화합니다."]
+    effects:
+      melee_damage: 0.025
+      knockback_resist: 0.006
+  DEX:
+    name: Dexterity
+    korean: 민첩
+    icon: BOW
+    description: ["치명타, 회피, 이동 속도, 원거리 공격을 강화합니다."]
+    effects:
+      crit_chance: 0.006
+      dodge_chance: 0.003
+      move_speed: 0.004
+      bow_damage: 0.02
+  VIT:
+    name: Vitality
+    korean: 활력
+    icon: GOLDEN_APPLE
+    description: ["최대 체력, 자연 회복, 허기 저항을 강화합니다."]
+    effects:
+      max_health: 0.5
+      regen_bonus: 0.03
+      hunger_reduction: 0.008
+      damage_reduction: 0.003
+  INT:
+    name: Intelligence
+    korean: 지능
+    icon: ENCHANTED_BOOK
+    description: ["최대 마나, 주문 위력, 경험치 획득량을 높이고 고급 주문 연구를 가능하게 합니다."]
+    effects:
+      mana_max: 6
+      spell_power: 0.025
+      xp_bonus: 0.005
+  PER:
+    name: Perception
+    korean: 감각
+    icon: SPYGLASS
+    description: ["광석 추가 획득, 보물 행운, 낚시 보물, 발견 보상을 높입니다."]
+    effects:
+      ore_double_chance: 0.008
+      loot_bonus_chance: 0.006
+      fish_treasure_chance: 0.006
+      discovery_bonus: 0.03
+      crit_chance: 0.002
+  WIL:
+    name: Willpower
+    korean: 의지
+    icon: BLAZE_POWDER
+    description: ["마나 재생, 재사용 대기 감소, 해로운 효과 저항, 주문 안정성을 높입니다."]
+    effects:
+      mana_regen: 0.12
+      cooldown_reduction: 0.006
+      debuff_resist: 0.012
+      max_air: 0.02
+
+# Base values every character starts with
+base:
+  mana_max: 50
+  mana_regen: 1.0
+  crit_damage: 0.5
+  crit_chance: 0.02
+
+# Hard caps applied after all sources are summed
+caps:
+  crit_chance: 0.6
+  dodge_chance: 0.3
+  move_speed: 0.35
+  damage_reduction: 0.5
+  cooldown_reduction: 0.4
+  debuff_resist: 0.6
+  ore_double_chance: 0.75
+  loot_bonus_chance: 0.6
+  fish_treasure_chance: 0.6
+  knockback_resist: 0.8

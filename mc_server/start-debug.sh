@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 if [ ! -f paper.jar ] || [ ! -f server.properties ]; then
-    echo "Create paper.jar and server.properties; see docs/debugger-python.md." >&2
+    echo "Create paper.jar and server.properties; see docs/installation.md." >&2
     exit 1
 fi
 suspend=n

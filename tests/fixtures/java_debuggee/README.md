@@ -1,14 +1,29 @@
 # 단독 Java 디버깅 샘플
 
-Java 17에서 실행하는 반복 입력 샘플이다. Minecraft·RCON 없이 Java 헬퍼를 실제 JVM에 연결해 시험한다.
+Minecraft·RCON 없이 Java 디버거 헬퍼를 실제 JVM에 연결해 시험하기 위한 Java 17 프로그램입니다.
 
-- `Debuggee`: stdin 명령을 기다린다. 첫 `run`까지 Calculator 클래스를 로딩하지 않는다.
-- `Calculator`: `4 * 3 = 12`를 계산하고 객체·배열·순환 참조·긴 한글 문자열을 제공한다.
-- `Calculator.java:16`: `BREAKPOINT_AFTER_CALC` 표식이 있는 실행 줄. 계산 결과를 읽는 중단점이다.
-- `run`: 계산 한 번, `parallel`: 두 스레드 계산, `duplicate`: 별도 클래스 로더로 동명 클래스 로딩, `quit`: 정상 종료.
+| 파일 | 내용 |
+|---|---|
+| `Debuggee.java` | stdin 명령을 기다립니다. 첫 `run` 전까지 `Calculator` 클래스를 로딩하지 않습니다. |
+| `Calculator.java` | `4 * 3 = 12`를 계산하고 객체·배열·순환 참조·긴 한글 문자열을 제공합니다. 16번 줄(`BREAKPOINT_AFTER_CALC`)이 중단점입니다. |
 
-저장소 루트에서 `debugger_helper/gradlew.bat -p debugger_helper compileDebuggee`로 빌드한다. 클래스는 `debugger_helper/build/fixtures/debuggee/`에 생성된다. 전체 자동 시험은 `test` task다.
+| 명령 | 동작 |
+|---|---|
+| `run` | 계산 한 번 |
+| `parallel` | 두 스레드에서 계산 |
+| `duplicate` | 별도 클래스 로더로 같은 이름의 클래스 로딩 |
+| `quit` | 정상 종료 |
 
-`compileDebuggeeWithoutVars`는 줄 번호만 있고 지역 변수 정보가 없는 변형을 만들어 debug_info_missing 응답을 확인한다. 실 JVM을 띄우는 Java 시험 드라이버는 `debugger_helper/src/test/java/io/craftmcp/debugger/JdiIntegrationTest.java`에 있다.
+## 빌드
 
-수동 실행과 요청 예시는 [Java 헬퍼 안내](../../../docs/debugger-java.md)를 따른다. 샘플 소스를 변경하면 위 줄 번호와 안내를 함께 갱신한다.
+```powershell
+.\debugger_helper\gradlew.bat -p debugger_helper compileDebuggee compileDebuggeeWithoutVars
+```
+
+| 산출물 | 내용 |
+|---|---|
+| `debugger_helper/build/fixtures/debuggee/` | 줄·지역 변수 디버그 정보 포함 |
+| `debugger_helper/build/fixtures/no-vars/` | 지역 변수 정보 없음 (`debug_info_missing` 시험용) |
+
+수동 실행 방법은 [헬퍼 통신 계약](../../../docs/debugger-protocol.md#직접-시험하기)을 보세요.
+소스를 바꾸면 중단점 줄 번호와 문서를 함께 고칩니다.

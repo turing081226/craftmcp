@@ -1,0 +1,298 @@
+# NPCs. Place them in the world with /rpg npc spawn <id> (or /rpg demo setup to place all around you).
+# dialogue keys: HOSTILE WARY NEUTRAL FRIENDLY HONORED NOTORIOUS. Placeholders: {player} {level}
+# shop.sells = player buys; shop.buys = player sells (limited by daily-limit per player and the NPC's daily treasury)
+# items: MATERIAL or wildbound:<custom_id>
+npcs:
+  merchant:
+    name: "&6마를로 &7(상인)"
+    title: "잡화상"
+    role: MERCHANT
+    villager-profession: CARTOGRAPHER
+    villager-type: PLAINS
+    dialogue:
+      NEUTRAL: ["어서 오게, {player}. 필요한 게 있나?", "좋은 물건은 좋은 손님을 기다리지."]
+      FRIENDLY: ["오, 단골이로군! 오늘은 특별히 싸게 주지.", "{player}, 자네 덕분에 장사가 잘 되네."]
+      HONORED: ["내 가게의 은인이 오셨군! 무엇이든 말만 하게."]
+      WARY: ["...돈은 있나? 먼저 보여 주게."]
+      HOSTILE: ["당장 나가! 자네 같은 사람과는 거래 안 해."]
+      NOTORIOUS: ["소문 들었네... 거래는 하겠지만 손 조심하게."]
+    profession-lines:
+      merchant: "동업자로군! 시장 수수료는 자네에게 유리하게 돌아갈 걸세."
+      trader: "교역가 양반, 마을 소식 좀 들려주게."
+    rumors: ["경매장에서 운석 파편이 비싸게 팔린다더군.", "탐험가 엘린이 동쪽에서 이상한 유적을 봤다고 하던데.", "매일 내 자금이 다시 채워지니 꾸준히 팔러 오게."]
+    shop:
+      treasury: 4000
+      sells:
+        - {item: BREAD, amount: 8, price: 20}
+        - {item: TORCH, amount: 32, price: 24}
+        - {item: COOKED_BEEF, amount: 8, price: 36}
+        - {item: "wildbound:mana_tonic", amount: 1, price: 45}
+        - {item: "wildbound:arcane_focus", amount: 1, price: 250, min-level: 3}
+        - {item: "wildbound:explorer_ration", amount: 2, price: 60}
+        - {item: IRON_PICKAXE, amount: 1, price: 120}
+        - {item: SHIELD, amount: 1, price: 80}
+        - {item: FISHING_ROD, amount: 1, price: 40}
+        - {item: ENDER_PEARL, amount: 1, price: 90, min-level: 4}
+      buys:
+        - {item: WHEAT, amount: 16, price: 14, daily-limit: 20}
+        - {item: CARROT, amount: 16, price: 14, daily-limit: 20}
+        - {item: POTATO, amount: 16, price: 12, daily-limit: 20}
+        - {item: COBBLESTONE, amount: 64, price: 6, daily-limit: 10}
+        - {item: OAK_LOG, amount: 16, price: 16, daily-limit: 15}
+        - {item: LEATHER, amount: 8, price: 20, daily-limit: 10}
+        - {item: COD, amount: 8, price: 16, daily-limit: 10}
+    services: [market, auction, mailbox, appraise]
+
+  blacksmith:
+    name: "&7브론 &8(대장장이)"
+    title: "대장장이"
+    role: BLACKSMITH
+    villager-profession: WEAPONSMITH
+    villager-type: SNOW
+    dialogue:
+      NEUTRAL: ["쇠는 거짓말을 하지 않지. 무슨 일인가?", "장비가 상했으면 맡기게."]
+      FRIENDLY: ["오, {player}! 자네 장비는 특별히 신경 써 주지."]
+      HONORED: ["자네를 위해 최고의 망치를 꺼내 두었네."]
+      WARY: ["...수리비는 선불이네."]
+      HOSTILE: ["내 대장간에서 나가게."]
+    profession-lines:
+      blacksmith: "동료 대장장이로군. 불 조절 요령 하나 알려줄까?"
+      warrior: "전사의 칼은 내 자부심이지. 날 좀 세워 주겠네."
+    rumors: ["철괴를 가져오면 일을 맡기겠네.", "심층암 아래엔 더 좋은 광석이 잠들어 있지."]
+    shop:
+      treasury: 5000
+      sells:
+        - {item: IRON_SWORD, amount: 1, price: 90}
+        - {item: IRON_AXE, amount: 1, price: 90}
+        - {item: IRON_CHESTPLATE, amount: 1, price: 220, min-level: 3}
+        - {item: IRON_HELMET, amount: 1, price: 130}
+        - {item: ANVIL, amount: 1, price: 300, min-level: 5}
+      buys:
+        - {item: IRON_INGOT, amount: 4, price: 24, daily-limit: 15}
+        - {item: GOLD_INGOT, amount: 4, price: 30, daily-limit: 10}
+        - {item: COAL, amount: 16, price: 16, daily-limit: 10}
+        - {item: DIAMOND, amount: 1, price: 70, daily-limit: 5}
+        - {item: COPPER_INGOT, amount: 8, price: 14, daily-limit: 10}
+    services: [repair, reinforce]
+    service-prices: {repair-per-durability: 0.4, reinforce-base: 300}
+
+  explorer:
+    name: "&a엘린 &7(탐험가)"
+    title: "탐험가 길드 연락원"
+    role: EXPLORER
+    villager-profession: CARTOGRAPHER
+    villager-type: TAIGA
+    dialogue:
+      NEUTRAL: ["세상은 넓고 지도는 비어 있지. 나가 볼 텐가?", "어디까지 가 봤나, {player}?"]
+      FRIENDLY: ["자네 이야기는 언제 들어도 흥미롭군!"]
+      HONORED: ["자네 덕분에 지도에 새 이름이 많이 생겼네."]
+      WARY: ["...길을 잃은 것 같으면 다른 사람에게 묻게."]
+      HOSTILE: ["자네에게 알려 줄 길은 없네."]
+    profession-lines:
+      pathfinder: "길잡이! 자네라면 길 감각만 믿고 가도 되겠지."
+      cartographer: "동료 지도 제작자여, 새 측량 기록 좀 보세."
+      scout: "정찰병, 위험한 곳은 먼저 알려 주게."
+    rumors: ["사막 피라미드 밑에는 함정이 있으니 조심하게.", "Y -32 아래까지 내려가 본 사람은 많지 않지.", "가끔 탐사대원이 실종되곤 하네. 신호를 보면 도와주게."]
+    shop:
+      treasury: 3000
+      sells:
+        - {item: MAP, amount: 1, price: 30}
+        - {item: COMPASS, amount: 1, price: 50}
+        - {item: SPYGLASS, amount: 1, price: 80}
+        - {item: "wildbound:explorer_ration", amount: 3, price: 80}
+        - {item: LEAD, amount: 2, price: 30}
+      buys:
+        - {item: AMETHYST_SHARD, amount: 4, price: 30, daily-limit: 8}
+        - {item: NAUTILUS_SHELL, amount: 1, price: 80, daily-limit: 3}
+    teaches:
+      - {kind: skill, id: trail_sense, gold: 300, min-level: 4}
+      - {kind: skill, id: dash, gold: 150, min-level: 2}
+    services: [events]
+
+  bounty_hunter:
+    name: "&c카라 &7(현상금 사냥꾼)"
+    title: "현상금 사냥꾼"
+    role: BOUNTY_HUNTER
+    villager-profession: BUTCHER
+    villager-type: SAVANNA
+    dialogue:
+      NEUTRAL: ["일거리를 찾나? 계약서는 저기 있다.", "명예는 행동으로 증명하는 거다."]
+      FRIENDLY: ["믿을 만한 사냥꾼이로군. 큰 건을 맡기지."]
+      HONORED: ["네 이름만 대도 도적들이 도망치더군."]
+      WARY: ["계약을 어긴 놈과는 일 안 해."]
+      HOSTILE: ["네 목에도 현상금이 걸릴 수 있다는 걸 잊지 마."]
+      NOTORIOUS: ["...네 수배서가 내 책상 위에 있다는 건 알고 있겠지?"]
+    profession-lines:
+      hunter: "사냥꾼끼리는 말이 통하지."
+      duelist: "결투가인가. 정예 계약을 노려 봐."
+    rumors: ["현상수배범 '붉은 손' 그림이 근처를 배회한다는 소문이다.", "현상금 증표를 가져오면 비싸게 사 주지."]
+    shop:
+      treasury: 6000
+      sells:
+        - {item: ARROW, amount: 32, price: 30}
+        - {item: BOW, amount: 1, price: 70}
+        - {item: CROSSBOW, amount: 1, price: 110, min-level: 4}
+      buys:
+        - {item: "wildbound:bounty_token", amount: 1, price: 300, daily-limit: 3}
+        - {item: ROTTEN_FLESH, amount: 32, price: 12, daily-limit: 5}
+        - {item: BONE, amount: 16, price: 14, daily-limit: 5}
+        - {item: STRING, amount: 16, price: 14, daily-limit: 5}
+        - {item: GUNPOWDER, amount: 8, price: 20, daily-limit: 5}
+        - {item: SPIDER_EYE, amount: 8, price: 14, daily-limit: 5}
+    services: [bounty_board]
+
+  herbalist:
+    name: "&2미라 &7(약초상)"
+    title: "약초상"
+    role: HERBALIST
+    villager-profession: CLERIC
+    villager-type: SWAMP
+    dialogue:
+      NEUTRAL: ["자연은 상처를 치유해 주죠.", "꽃 한 송이에도 힘이 깃들어 있어요."]
+      FRIENDLY: ["{player}님, 오늘은 어떤 약초가 필요하세요?"]
+      HONORED: ["당신은 숲의 친구예요."]
+      WARY: ["...약은 신중히 써야 해요."]
+      HOSTILE: ["자연을 해치는 사람에게는 줄 게 없어요."]
+    profession-lines:
+      herbalist: "약초학자시군요! 함께 연구해요."
+      farmer: "좋은 흙 냄새가 나네요."
+    rumors: ["자연의 품 주문은 저에게 배울 수 있어요.", "꽃과 작물을 가져다주시면 약을 만들 수 있어요."]
+    shop:
+      treasury: 3500
+      sells:
+        - {item: "wildbound:mana_tonic", amount: 2, price: 85}
+        - {item: GOLDEN_CARROT, amount: 4, price: 40}
+        - {item: GLISTERING_MELON_SLICE, amount: 2, price: 40}
+        - {item: BONE_MEAL, amount: 16, price: 20}
+        - {item: GLOW_BERRIES, amount: 4, price: 40}
+      buys:
+        - {item: DANDELION, amount: 8, price: 10, daily-limit: 10}
+        - {item: POPPY, amount: 8, price: 10, daily-limit: 10}
+        - {item: SWEET_BERRIES, amount: 16, price: 14, daily-limit: 10}
+        - {item: MELON_SLICE, amount: 16, price: 14, daily-limit: 10}
+        - {item: BEETROOT, amount: 16, price: 14, daily-limit: 10}
+    teaches:
+      - {kind: spell, id: natures_embrace, gold: 400, min-level: 3}
+      - {kind: skill, id: field_cooking, gold: 200, min-level: 2}
+
+  collector:
+    name: "&d오렐리우스 &7(수집가)"
+    title: "진귀품 수집가"
+    role: COLLECTOR
+    villager-profession: LIBRARIAN
+    villager-type: DESERT
+    dialogue:
+      NEUTRAL: ["흥미로운 물건을 가져왔나?", "세상에 하나뿐인 것들을 모으고 있다네."]
+      FRIENDLY: ["자네의 안목은 대단하군!"]
+      HONORED: ["내 수집품 절반은 자네 덕분이지."]
+      WARY: ["가짜를 가져오면 곤란하네."]
+      HOSTILE: ["자네와는 거래하지 않겠네."]
+    rumors: ["운석 파편은 마법 촉매로도 쓰이지.", "고대 유적의 유물이라면 얼마든지 사겠네."]
+    shop:
+      treasury: 8000
+      sells:
+        - {item: NAME_TAG, amount: 1, price: 150}
+        - {item: EXPERIENCE_BOTTLE, amount: 4, price: 120}
+        - {item: AMETHYST_SHARD, amount: 4, price: 60}
+      buys:
+        - {item: "wildbound:meteorite_fragment", amount: 1, price: 120, daily-limit: 10}
+        - {item: "wildbound:ancient_relic", amount: 1, price: 800, daily-limit: 2}
+        - {item: EMERALD, amount: 1, price: 40, daily-limit: 10}
+        - {item: DIAMOND, amount: 1, price: 80, daily-limit: 5}
+        - {item: HEART_OF_THE_SEA, amount: 1, price: 600, daily-limit: 1}
+        - {item: NAUTILUS_SHELL, amount: 1, price: 90, daily-limit: 5}
+        - {item: ECHO_SHARD, amount: 1, price: 150, daily-limit: 5}
+    services: [appraise]
+
+  innkeeper:
+    name: "&e한나 &7(여관 주인)"
+    title: "모닥불 여관"
+    role: INNKEEPER
+    villager-profession: FARMER
+    villager-type: PLAINS
+    dialogue:
+      NEUTRAL: ["따뜻한 침대와 수프가 준비돼 있어요.", "여행자들 이야기는 다 여기로 모이죠."]
+      FRIENDLY: ["{player}님 방은 늘 비워 두고 있어요!"]
+      HONORED: ["오늘 숙박은 거의 공짜예요!"]
+      WARY: ["...방값은 미리 주셔야 해요."]
+      HOSTILE: ["죄송하지만 빈 방이 없네요."]
+    rumors: ["밤마다 언데드가 늘고 있어요. 누군가 막아 줬으면...", "일식이 오면 마법사들이 신이 나서 떠들죠.", "번개 맞고 살아남은 사람 이야기 들어 봤어요?", "구조물에서 상자를 열면 이상한 일이 생긴다던데요."]
+    shop:
+      treasury: 2500
+      sells:
+        - {item: MUSHROOM_STEW, amount: 1, price: 12}
+        - {item: PUMPKIN_PIE, amount: 4, price: 30}
+        - {item: CAKE, amount: 1, price: 40}
+        - {item: RED_BED, amount: 1, price: 60}
+      buys:
+        - {item: EGG, amount: 16, price: 12, daily-limit: 8}
+        - {item: MILK_BUCKET, amount: 1, price: 10, daily-limit: 4}
+        - {item: SUGAR_CANE, amount: 16, price: 12, daily-limit: 8}
+    services: [rest, events]
+    service-prices: {rest: 40, rested-minutes: 20}
+
+  guildmaster:
+    name: "&3세드릭 &7(길드 관리인)"
+    title: "길드 등록소"
+    role: GUILDMASTER
+    villager-profession: MASON
+    villager-type: JUNGLE
+    dialogue:
+      NEUTRAL: ["길드를 세우거나 가입하려면 나를 찾게.", "혼자보다 함께가 멀리 가지."]
+      FRIENDLY: ["자네 길드는 요즘 평판이 좋더군."]
+      HONORED: ["자네 이름은 모든 길드가 알고 있네."]
+      WARY: ["길드 일에 문제를 일으키지 말게."]
+      HOSTILE: ["등록소는 자네 같은 사람을 받지 않네."]
+    rumors: ["길드 프로젝트를 완료하면 금고가 두둑해지지.", "길드 레벨이 오르면 모두가 더 빨리 성장한다네."]
+    shop:
+      treasury: 2000
+      sells:
+        - {item: WHITE_BANNER, amount: 1, price: 30}
+        - {item: ENDER_CHEST, amount: 1, price: 500, min-level: 8}
+      buys:
+        - {item: STONE_BRICKS, amount: 64, price: 20, daily-limit: 5}
+    services: [guild]
+
+  banker:
+    name: "&6골드윈 &7(은행가)"
+    title: "와일드바운드 은행"
+    role: BANKER
+    villager-profession: LIBRARIAN
+    villager-type: PLAINS
+    dialogue:
+      NEUTRAL: ["돈은 맡겨 두면 안전하지요.", "사망해도 은행 잔고는 사라지지 않습니다."]
+      FRIENDLY: ["VIP 고객님, 어서 오십시오."]
+      HONORED: ["최상위 고객님을 위한 금고를 준비해 두었습니다."]
+      WARY: ["...신원 확인이 필요합니다."]
+      HOSTILE: ["계좌가 동결되었습니다."]
+    rumors: ["시장 판매 대금은 우편함으로 들어갑니다.", "거래 내역은 모두 기록되니 안심하세요."]
+    services: [bank, mailbox, market, auction]
+
+  # ---- temporary NPCs used by world events ----
+  caravan:
+    name: "&a&l떠돌이 캐러밴"
+    title: "희귀품 할인 판매"
+    role: CARAVAN
+    entity: WANDERING_TRADER
+    dialogue:
+      NEUTRAL: ["멀리서 온 물건들이오. 오늘만 이 가격!"]
+    shop:
+      treasury: 3000
+      sells:
+        - {item: DIAMOND, amount: 1, price: 70}
+        - {item: ENDER_PEARL, amount: 2, price: 120}
+        - {item: "wildbound:arcane_focus", amount: 1, price: 180}
+        - {item: "wildbound:mana_tonic", amount: 3, price: 100}
+        - {item: GOLDEN_APPLE, amount: 1, price: 120}
+        - {item: SADDLE, amount: 1, price: 80}
+        - {item: BLAZE_POWDER, amount: 4, price: 60}
+      buys:
+        - {item: "wildbound:meteorite_fragment", amount: 1, price: 140, daily-limit: 5}
+        - {item: EMERALD, amount: 2, price: 90, daily-limit: 5}
+  lost_explorer:
+    name: "&b실종된 탐사대원"
+    title: "구조 요청"
+    role: LOST_EXPLORER
+    villager-profession: CARTOGRAPHER
+    dialogue:
+      NEUTRAL: ["살려 주시오!"]

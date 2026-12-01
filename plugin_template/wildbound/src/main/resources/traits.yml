@@ -1,0 +1,116 @@
+# Traits are earned automatically from behaviour and then toggled into limited slots.
+# conditional bonuses apply only in a situation: NIGHT, UNDERGROUND, DEEP, UNDERWATER, IN_COMBAT, OUT_OF_COMBAT, LOW_HEALTH, ECLIPSE
+slots:
+  base: 2
+  extra-at-levels: [15, 30]
+
+traits:
+  night_owl:
+    name: Night Owl
+    korean: 올빼미
+    icon: PHANTOM_MEMBRANE
+    description: ["밤에 깨어 있는 시간이 길었다.", "밤에 더 강해진다."]
+    requires: {stats: {time_night: 1200}}
+    conditional:
+      NIGHT: {crit_chance: 0.05, mana_regen: 0.5, move_speed: 0.04}
+    related-professions: [hunter, scout]
+  deep_lungs:
+    name: Deep Lungs
+    korean: 깊은 폐
+    icon: TURTLE_HELMET
+    description: ["물속에서 오래 버텨 왔다."]
+    requires: {stats: {time_underwater: 300}}
+    stat-bonus: {max_air: 0.5}
+    conditional:
+      UNDERWATER: {damage_reduction: 0.05}
+  light_footed:
+    name: Light Footed
+    korean: 가벼운 발
+    icon: FEATHER
+    description: ["수없이 걷고 뛰었다."]
+    requires: {stats: {distance_traveled: 5000}}
+    stat-bonus: {fall_damage_reduction: 0.3, move_speed: 0.02}
+    flags: [light_footed]
+    related-professions: [scout, pathfinder]
+  keen_eye:
+    name: Keen Eye
+    korean: 예리한 눈
+    icon: ENDER_EYE
+    description: ["작은 반짝임도 놓치지 않는다."]
+    requires: {attributes: {PER: 6}, stats: {ores_mined: 30}}
+    stat-bonus: {ore_double_chance: 0.04, loot_bonus_chance: 0.04, crit_chance: 0.02}
+    related-professions: [prospector, treasure_hunter]
+  pack_mule:
+    name: Pack Mule
+    korean: 짐꾼
+    icon: CHEST_MINECART
+    description: ["엄청난 양의 물건을 주워 날랐다."]
+    requires: {stats: {items_picked: 1500}}
+    stat-bonus: {hunger_reduction: 0.15, knockback_resist: 0.1}
+  beast_friend:
+    name: Beast Friend
+    korean: 짐승의 벗
+    icon: BONE
+    description: ["동물들이 당신을 따른다."]
+    requires: {stats: {animals_bred: 10, animals_tamed: 1}}
+    stat-bonus: {regen_bonus: 0.05}
+    flags: [beast_friend]
+    related-professions: [farmer, hunter]
+  iron_will:
+    name: Iron Will
+    korean: 불굴의 의지
+    icon: TOTEM_OF_UNDYING
+    description: ["죽음의 문턱에서 여러 번 돌아왔다.", "10분에 한 번 치명상을 1 체력으로 버틴다."]
+    requires: {stats: {low_health_survivals: 3}}
+    stat-bonus: {debuff_resist: 0.15}
+    flags: [iron_will]
+    related-professions: [defender]
+  cave_dweller:
+    name: Cave Dweller
+    korean: 동굴 거주자
+    icon: TORCH
+    description: ["어둠 속이 집처럼 편하다.", "지하에서 성급함 I."]
+    requires: {stats: {time_deep: 900}}
+    flags: [cave_dweller]
+    conditional:
+      UNDERGROUND: {damage_reduction: 0.04, xp_mining: 0.1}
+    exclusive-group: environment
+    related-professions: [deep_miner, prospector]
+  wanderer:
+    name: Wanderer
+    korean: 방랑자
+    icon: LEATHER_BOOTS
+    description: ["정착하지 않고 세상을 떠돌았다."]
+    requires: {stats: {cells_explored: 120, biomes_found: 6}}
+    stat-bonus: {xp_exploration: 0.2, hunger_reduction: 0.05}
+    conditional:
+      OUT_OF_COMBAT: {move_speed: 0.04}
+    exclusive-group: environment
+    related-professions: [pathfinder, cartographer]
+  opportunist:
+    name: Opportunist
+    korean: 기회주의자
+    icon: GOLD_NUGGET
+    description: ["약해진 상대와 좋은 거래를 놓치지 않는다."]
+    requires: {stats: {gold_earned: 3000, hostiles_killed: 20}}
+    stat-bonus: {execute_damage: 0.15, npc_sell_bonus: 0.04}
+    related-professions: [merchant, duelist]
+
+# Two active traits together grant an extra bonus.
+synergies:
+  creature_of_the_dark:
+    name: Creature of the Dark
+    traits: [night_owl, cave_dweller]
+    stat-bonus: {crit_chance: 0.04, dodge_chance: 0.03}
+  endless_road:
+    name: Endless Road
+    traits: [wanderer, light_footed]
+    stat-bonus: {move_speed: 0.04, discovery_bonus: 0.2}
+  sharp_dealer:
+    name: Sharp Dealer
+    traits: [opportunist, keen_eye]
+    stat-bonus: {loot_bonus_chance: 0.05, npc_buy_discount: 0.04}
+  unbreakable:
+    name: Unbreakable
+    traits: [iron_will, pack_mule]
+    stat-bonus: {damage_reduction: 0.05, max_health: 2}

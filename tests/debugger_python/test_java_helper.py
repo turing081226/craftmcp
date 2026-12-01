@@ -95,7 +95,7 @@ class Fixture:
         await asyncio.gather(*self.tasks, return_exceptions=True)
 
 
-@unittest.skipUnless(BUILD_AVAILABLE, "Build A helper + both Java fixtures; see docs/debugger-python.md")
+@unittest.skipUnless(BUILD_AVAILABLE, "Build the Java helper + both Java fixtures; see docs/development.md")
 class JavaHelperTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         (ROOT / ".cache").mkdir(exist_ok=True)

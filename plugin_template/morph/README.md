@@ -1,95 +1,107 @@
 # MobMorph
 
-Paper 1.20.1 / Java 17 plugin. **Requires [ProtocolLib](https://github.com/dmulloy2/ProtocolLib/releases) 5.1.0+.** Use `/morph <mob>` to become a mob and `/morph off` to return to your player appearance. Tab completion lists every spawnable living entity type supported by this Paper version.
+`/morph <몹>`으로 몹으로 변신해 그 몹의 공격·특수 능력·특성을 쓰는 플러그인입니다. `/morph off`로 원래 모습으로 돌아옵니다.
 
-## Commands
-
-| Command | Effect |
+| 항목 | 내용 |
 |---|---|
-| `/morph <mob>` | Become that mob |
-| `/morph off` | Return to your player appearance |
-| `/morph self` | See yourself as the mob in third-person view (F5); toggles |
+| 서버 | Paper 1.20.1, Java 17 |
+| 의존 플러그인 | [ProtocolLib](https://github.com/dmulloy2/ProtocolLib/releases) 5.1.0 이상 (필수) |
+| 산출물 | `build/libs/MobMorph.jar` |
+| 권한 | `mobmorph.use` (기본 모두 허용) |
 
-## Controls
+## 기능
 
-| Input | Action |
-|---|---|
-| Left-click | The mob's melee attack: uses the mob's attack damage, a 1-second attack cooldown and on-hit effects (cave spider/bee poison, wither skeleton wither, husk hunger, iron golem toss, hoglin/ravager knockback, ...) |
-| Right-click (use key) | Fire the selected special attack (below) |
-| **Swap-hands key** (F by default) | Switch between special attack 1 and 2 (mobs with two attacks). The client does not send Alt to the server, so the swap-hands key is used instead. |
+- 이 Paper 버전에서 소환할 수 있는 모든 생명체로 변신합니다. 탭 자동완성으로 목록을 볼 수 있습니다.
+- 다른 플레이어에게는 플레이어 대신 몹이 보입니다. 이동·회전·피격·사망 애니메이션이 그대로 몹 모델에 적용되고, 공격 판정도 몹의 히트박스를 씁니다.
+- 플레이어 소리 대신 몹의 소리가 납니다.
+- 변신 중에는 플레이어 스킨이 몹 스킨으로 바뀌어 1인칭 팔, 인벤토리 미리보기, 탭 목록 머리에도 몹이 보입니다.
 
-Mobs with a special attack get an **attack item** (the mob's spawn egg) in a free hotbar slot. Hold it and right-click: an empty-handed right-click in the air is never sent to the server. Its name shows the selected attack. It cannot be dropped or put into containers, and it is removed when the morph ends. In-game messages and the item's tooltip show the player's own key bindings.
-| Double-tap jump | Fly (flying mobs only) |
+### 특수 공격
 
-| Mob | Attack 1 | Attack 2 |
+| 몹 | 공격 1 | 공격 2 |
 |---|---|---|
-| skeleton / stray / illusioner | arrow (stray: slowness arrow) | illusioner: blind target |
-| pillager / piglin | crossbow bolt | |
-| drowned | throw trident | |
-| blaze | 3-fireball burst | |
-| ghast | charge, then explosive fireball | |
-| wither | wither skull | blue skull |
-| ender dragon | dragon fireball | wing knockback |
-| snow golem | snowball | |
-| llama / trader llama | spit | |
-| witch | splash potion chosen like a real witch (slowness / poison / weakness / harming) | drink healing potion |
-| shulker | homing bullet at aimed target | |
-| evoker | line of fangs | ring of fangs |
-| enderman | teleport to the looked-at block | |
-| warden | sonic boom (1.7 s charge, passes through walls) | |
-| guardian / elder guardian | laser beam locked on the target | elder: mining fatigue curse |
-| creeper | ignite (swells, explodes; you survive) | |
-| goat | ram | |
-| camel | dash | |
-| ravager | roar | |
-| pufferfish | puff up and poison | |
+| skeleton / stray / illusioner | 화살 (stray: 구속 화살) | illusioner: 대상 실명 |
+| pillager / piglin | 쇠뇌 | |
+| drowned | 삼지창 던지기 | |
+| blaze | 화염구 3연발 | |
+| ghast | 충전 후 폭발 화염구 | |
+| wither | 위더 해골 | 파란 해골 |
+| ender dragon | 드래곤 화염구 | 날개 넉백 |
+| snow golem | 눈덩이 | |
+| llama / trader llama | 침 뱉기 | |
+| witch | 실제 마녀처럼 고른 투척 포션 (구속·독·나약함·고통) | 치유 포션 마시기 |
+| shulker | 조준한 대상에게 유도탄 | |
+| evoker | 일렬 송곳니 | 원형 송곳니 |
+| enderman | 바라보는 블록으로 순간이동 | |
+| warden | 음파 공격 (1.7초 충전, 벽 관통) | |
+| guardian / elder guardian | 대상에게 고정되는 레이저 | elder: 채굴 피로 저주 |
+| creeper | 점화 (부풀어 폭발, 본인은 생존) | |
+| goat | 들이받기 | |
+| camel | 돌진 | |
+| ravager | 포효 | |
+| pufferfish | 부풀어 독 | |
 
-Flying mobs (allay, bat, bee, blaze, ender dragon, ghast, parrot, phantom, vex, wither) can fly at a mob-specific speed and take no fall damage. Other traits: nether mobs are fire immune, water and undead mobs do not drown, chickens fall slowly, spiders climb the wall they face (sneak to stop), and slimes, magma cubes, rabbits, goats and frogs jump higher. Hostile mobs do not target a player disguised as a hostile mob until that player attacks them.
+### 몹 특성
 
-Explosions and fire follow the `mobGriefing` game rule. Damage is dealt by the player, so normal server rules such as PvP settings still apply.
+- 비행 몹(allay, bat, bee, blaze, ender dragon, ghast, parrot, phantom, vex, wither)은 몹별 속도로 날 수 있고 낙하 피해를 받지 않습니다.
+- 네더 몹은 불에 면역, 수중·언데드 몹은 익사하지 않습니다. 닭은 천천히 떨어지고, 거미는 바라보는 벽을 오릅니다(웅크리면 멈춤).
+- slime, magma cube, rabbit, goat, frog는 더 높이 뜁니다.
+- 적대 몹으로 변신하면 다른 적대 몹이 먼저 공격하지 않습니다(직접 공격하기 전까지).
+- 폭발과 불은 `mobGriefing` 게임 규칙을 따릅니다. 피해는 플레이어가 준 것으로 처리되므로 PvP 설정 등 서버 규칙이 그대로 적용됩니다.
 
-## How it works
+## 명령어와 조작
 
-- Through ProtocolLib, other players' clients are told that the morphed player's own entity is the mob: the player-spawn packet is replaced by a mob-spawn packet with the same entity id. Every movement, rotation, hurt flash and death animation of the player therefore drives the mob model directly, and clients use the mob's hitbox when attacking it. No extra entity exists on the server.
-- Player-only metadata, attributes and equipment are filtered out; observers see only the mob's own weapon (skeleton bow, vindicator axe, ...). Mob animations such as creeper swelling, ghast charging, evoker spell casting, the guardian laser, iron golem attacks and the warden sonic boom are sent as mob metadata/entity events.
-- The player is silent; the mob's ambient, step, hurt and death sounds play instead.
-- `/morph self` sends only the morphed player a client-side copy of the mob (in a no-collision team `mobmorph_self`) and hides their own player model on their own client.
+| 명령어 | 효과 |
+|---|---|
+| `/morph <몹>` | 해당 몹으로 변신 |
+| `/morph off` | 원래 모습으로 돌아옴 |
+| `/morph self` | 3인칭(F5)에서 자신을 몹으로 보기 (전환) |
 
-## First-person mob skin
+| 입력 | 동작 |
+|---|---|
+| 좌클릭 | 몹의 근접 공격. 몹의 공격력, 1초 쿨다운, 적중 효과(동굴 거미·벌 독, 위더 스켈레톤 위더, 허스크 허기, 철 골렘 띄우기 등) 적용 |
+| 우클릭 (사용 키) | 선택한 특수 공격 발사 |
+| 손 바꾸기 키 (기본 F) | 특수 공격 1·2 전환 (공격이 두 개인 몹) |
+| 점프 두 번 | 비행 (비행 몹만) |
 
-While morphed, the player's own skin is replaced with a mob-themed skin. In first person the bare arm shows the mob's skin or fur; the inventory preview and the tab-list head show the mob too.
+특수 공격이 있는 몹은 빈 핫바 칸에 **공격 아이템**(그 몹의 스폰 알)을 받습니다. 맨손으로 허공을 우클릭하면 서버에 전달되지 않으므로 이 아이템을 들고 우클릭합니다.
+아이템 이름에 선택한 공격이 표시되며, 버리거나 상자에 넣을 수 없고 변신이 끝나면 사라집니다.
 
-The vanilla client only shows skins that Mojang hosts and signs, so the plugin cannot send a PNG directly. The skins are built and signed once, ahead of time:
+## 설정
 
-```powershell
-# 1. Paint a 64x64 player skin for each mob from the 1.20.1 client jar (offline).
-#    Output: plugin_template/morph/skins/<mob>.png plus _preview.png (contact sheet). Edit any PNG by hand if you like.
-java plugin_template/morph/tools/MobSkinTool.java render
+몹 스킨은 `src/main/resources/skins.yml`에 서명된 형태로 들어갑니다. 바닐라 클라이언트는 Mojang이 서명한 스킨만 표시하므로, 스킨은 미리 한 번 만들어 서명합니다.
 
-# 2. Get them signed through MineSkin (free API key: https://account.mineskin.org/keys).
-#    Writes plugin_template/morph/src/main/resources/skins.yml; signatures never expire. Re-running skips signed mobs (--force redoes them).
-java plugin_template/morph/tools/MobSkinTool.java sign --key <MineSkin key>
+1. 1.20.1 클라이언트 JAR에서 몹마다 64×64 플레이어 스킨을 그립니다(오프라인). 결과는 `plugin_template/morph/skins/<mob>.png`와 미리보기 `_preview.png`이며 손으로 고쳐도 됩니다.
 
-# 3. Rebuild the plugin (skins.yml is bundled), or copy skins.yml to mc_server/plugins/MobMorph/skins.yml.
-```
+   ```powershell
+   java plugin_template/morph/tools/MobSkinTool.java render
+   ```
 
-The tool maps each face of the mob model's head, body, arm and leg boxes onto the player skin layout, and adds overlays such as enderman and spider eyes, sheep wool, stray clothing and villager noses. Mobs without a model mapping use the most detailed patch of their texture. `--only zombie,creeper` limits either step to some mobs.
+2. [MineSkin](https://account.mineskin.org/keys) 무료 API 키로 서명합니다. `skins.yml`을 쓰며 서명은 만료되지 않습니다. 이미 서명한 몹은 건너뜁니다(`--force`로 다시 서명).
 
-The skin is applied with Paper's `Player#setPlayerProfile`. This makes the player's own client respawn in place (same world, inventory, effects and flight kept), so the screen hitches once when a morph starts and once when it ends. A mob with no entry in `skins.yml` keeps the normal player skin. After dying as a mob, the real skin returns on respawn.
+   ```powershell
+   java plugin_template/morph/tools/MobSkinTool.java sign --key <MineSkin 키>
+   ```
 
-## Limitations
+3. 플러그인을 다시 빌드하거나 `skins.yml`을 `mc_server/plugins/MobMorph/skins.yml`에 복사합니다.
 
-- The morphed player's own camera height and their server-side hitbox (block collision, projectile hits) stay player-sized on Paper 1.20.1. On Paper 1.20.5 or newer the plugin automatically uses the `scale` attribute to resize them. 1.20.1 has no clean server-side alternative. Moving the camera to another entity (the spectate packet) stops the client from accepting movement input, riding a fake entity takes away movement control, and forcing the crawl pose only gives 0.4-block eyes at crawling speed.
-- The player's name tag is not shown above the mob.
-- ProtocolLib logs one warning about a changed packet type the first time a disguised player is shown; this is expected.
-- Spider wall climbing is triggered by facing an adjacent wall, because the server cannot see movement keys.
+`--only zombie,creeper`로 일부 몹만 처리할 수 있습니다. `skins/` 폴더는 Mojang 에셋에서 만든 것이므로 커밋하지 않습니다.
+`skins.yml`에 없는 몹은 원래 플레이어 스킨을 유지합니다.
 
-## Build and install
+## 빌드와 설치
 
-From the repository root:
+저장소 루트에서 빌드합니다.
 
 ```powershell
 .\plugin_template\gradlew.bat -p plugin_template/morph build
 ```
 
-Copy `plugin_template/morph/build/libs/MobMorph.jar` and `ProtocolLib.jar` to `mc_server/plugins/` and restart Paper. The `mobmorph.use` permission is enabled for everyone by default.
+`plugin_template/morph/build/libs/MobMorph.jar`와 `ProtocolLib.jar`를 `mc_server/plugins/`에 복사하고 서버를 다시 시작합니다.
+
+## 제약 사항
+
+- Paper 1.20.1에서는 변신한 플레이어 본인의 카메라 높이와 서버 쪽 히트박스(블록 충돌, 투사체 판정)가 플레이어 크기로 남습니다. Paper 1.20.5 이상에서는 `scale` 속성으로 자동 조정합니다.
+- 스킨 변경은 Paper의 `Player#setPlayerProfile`을 쓰므로 변신 시작·종료 때 화면이 한 번씩 끊깁니다(월드·인벤토리·효과·비행은 유지).
+- 몹 위에 플레이어 이름표가 표시되지 않습니다.
+- 변신한 플레이어를 처음 보여 줄 때 ProtocolLib이 패킷 타입 변경 경고를 한 번 남깁니다. 정상입니다.
+- 서버는 이동 키를 알 수 없으므로 거미의 벽 오르기는 인접한 벽을 바라볼 때 발동합니다.

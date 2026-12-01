@@ -1,0 +1,69 @@
+# Discovery journal content. First-time discoveries grant category rewards (scaled by discovery_bonus).
+category-rewards:
+  BIOME: {xp: 40, gold: 15, proficiency: {EXPLORATION: 30}}
+  STRUCTURE: {xp: 150, gold: 60, proficiency: {EXPLORATION: 80}, reputation: {FAME: 3}}
+  RARE_ITEM: {xp: 60, gold: 20, proficiency: {MINING: 15}}
+  REGION: {xp: 100, gold: 40, proficiency: {EXPLORATION: 50}}
+  EVENT: {xp: 50, proficiency: {EXPLORATION: 20}}
+  HIDDEN: {xp: 150, gold: 50, reputation: {FAME: 3}}
+  NPC: {xp: 15, proficiency: {TRADING: 10}}
+  MAGIC: {xp: 40}
+
+# Loot table key -> structure name (discovered when the player opens the structure's loot chest)
+structures:
+  chests/desert_pyramid: "Desert Pyramid"
+  chests/jungle_temple: "Jungle Temple"
+  chests/simple_dungeon: "Monster Dungeon"
+  chests/abandoned_mineshaft: "Abandoned Mineshaft"
+  chests/stronghold_corridor: "Stronghold"
+  chests/stronghold_library: "Stronghold Library"
+  chests/village/village_weaponsmith: "Village Weaponsmith"
+  chests/village/village_toolsmith: "Village Toolsmith"
+  chests/village/village_cartographer: "Village Cartographer"
+  chests/village/village_plains_house: "Plains Village"
+  chests/village/village_desert_house: "Desert Village"
+  chests/village/village_savanna_house: "Savanna Village"
+  chests/village/village_taiga_house: "Taiga Village"
+  chests/village/village_snowy_house: "Snowy Village"
+  chests/shipwreck_treasure: "Shipwreck"
+  chests/shipwreck_supply: "Shipwreck"
+  chests/buried_treasure: "Buried Treasure"
+  chests/pillager_outpost: "Pillager Outpost"
+  chests/woodland_mansion: "Woodland Mansion"
+  chests/igloo_chest: "Igloo"
+  chests/ruined_portal: "Ruined Portal"
+  chests/underwater_ruin_small: "Ocean Ruins"
+  chests/underwater_ruin_big: "Ocean Ruins"
+  chests/ancient_city: "Ancient City"
+  chests/nether_bridge: "Nether Fortress"
+  chests/bastion_treasure: "Bastion Remnant"
+  chests/bastion_other: "Bastion Remnant"
+  chests/end_city_treasure: "End City"
+
+# Picking these up for the first time is a discovery
+rare-items: [DIAMOND, EMERALD, ANCIENT_DEBRIS, NETHERITE_SCRAP, AMETHYST_SHARD, ECHO_SHARD, NAUTILUS_SHELL, HEART_OF_THE_SEA, TOTEM_OF_UNDYING,
+             ENCHANTED_GOLDEN_APPLE, NETHER_STAR, DRAGON_EGG, ELYTRA, TRIDENT, SNIFFER_EGG, GOAT_HORN, MUSIC_DISC_OTHERSIDE, MUSIC_DISC_PIGSTEP]
+
+# Regions: environment + optional y bounds + distance from world spawn
+regions:
+  deepslate_depths: {name: "Deepslate Depths", environment: NORMAL, max-y: -1}
+  bedrock_edge: {name: "Bedrock Edge", environment: NORMAL, max-y: -56}
+  sky_peaks: {name: "Sky Peaks", environment: NORMAL, min-y: 180}
+  far_frontier: {name: "Far Frontier", environment: NORMAL, min-distance: 1500}
+  the_nether: {name: "The Nether", environment: NETHER}
+  nether_roof: {name: "Nether Roof", environment: NETHER, min-y: 128}
+  the_end: {name: "The End", environment: THE_END}
+  outer_end: {name: "Outer End Islands", environment: THE_END, min-distance: 1000}
+
+# Hidden discoveries triggered by special actions (handled in code)
+hidden:
+  lightning_survivor: {name: "Struck by Lightning", description: "번개에 맞고도 살아남았다"}
+  totem_saved: {name: "Cheated Death", description: "불사의 토템으로 죽음을 피했다"}
+  first_enchant: {name: "Arcane Craft", description: "처음으로 마법 부여를 했다"}
+  night_fisher: {name: "Moonlit Angler", description: "밤에 물고기를 낚았다"}
+  villager_friend: {name: "Village Friend", description: "주민과 처음 거래했다"}
+  dragon_slayer: {name: "Dragon Slayer", description: "엔더 드래곤을 쓰러뜨렸다"}
+  wither_slayer: {name: "Wither Slayer", description: "위더를 쓰러뜨렸다"}
+  warden_witness: {name: "Ancient Silence", description: "워든과 마주쳤다"}
+  high_altitude: {name: "Touching the Sky", description: "건축 한계 근처까지 올라갔다"}
+  eclipse_witness: {name: "Under the Black Sun", description: "일식 속에서 주문을 시전했다"}

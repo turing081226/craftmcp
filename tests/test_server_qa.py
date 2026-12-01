@@ -1,4 +1,4 @@
-"""Regression tests for docs/qa*.md using isolated files and loopback RCON peers."""
+"""RCON, log-reading and stdio regression tests using isolated files and loopback RCON peers."""
 from __future__ import annotations
 
 import asyncio

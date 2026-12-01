@@ -1,33 +1,42 @@
-# Paper 디버거 재현 샘플
+# 디버거 샘플
 
-JDK 17, Paper API 1.20.1, Gradle Wrapper 9.4.1. source/lines/vars 디버그 정보를 포함한다.
+CraftMCP의 [JVM 디버거](../../docs/debugger.md)를 시험하기 위한 Paper 플러그인입니다. 고정된 덧셈을 계산하며 게임 상태를 바꾸지 않습니다.
 
-저장소 루트에서:
+| 항목 | 내용 |
+|---|---|
+| 서버 | Paper 1.20.1, Java 17 |
+| 의존 플러그인 | 없음 |
+| 산출물 | `build/libs/craftmcp-debugger-sample.jar` (source·lines·vars 디버그 정보 포함) |
+
+## 명령어
+
+| 명령어 | 허용 sender | 출력 |
+|---|---|---|
+| `craftdebug calculate <run_id> <base> <bonus>` | 로컬 서버 콘솔만 | `CRAFTDEBUG status=ok run_id=... damage=...` |
+| `craftdebugrcon calculate <run_id> <base> <bonus>` | RCON만 | `CRAFTDEBUG_RCON v=1 ... end=1` (두 줄) |
+
+허용되지 않은 sender는 `LOCAL_CONSOLE_REQUIRED` 또는 `REMOTE_CONSOLE_REQUIRED`로 거절합니다.
+RCON 명령은 CraftMCP의 `execute_command`(`command_id=debugger.calculate.v1`)로 실행합니다.
+
+## 중단점
+
+| 항목 | 값 |
+|---|---|
+| 클래스 | `io.github.craftmcp.debuggersample.DamageCalculator` |
+| 줄 | 7 (`return result;`) |
+| 지역 변수 | `runId`, `base`, `bonus`, `damage`, `result` |
+| `result` 필드 | `damage`, `base`, `bonus`, `runId`, `inputs` (배열) |
+
+`7 3`을 넣으면 `base=7`, `bonus=3`, `damage=10`, `inputs=[7, 3]`입니다.
+중단점 줄을 바꾸면 `mcp_server/services/debugger_fixture.py`의 `BREAKPOINT_LINE`과 시험도 함께 고칩니다.
+
+## 빌드와 설치
+
+저장소 루트에서 빌드합니다. JUnit 시험(합성 sender)이 함께 실행됩니다.
 
 ```powershell
 .\plugin_template\debugger_sample\gradlew.bat -p plugin_template/debugger_sample build
 ```
 
-JAR: `build/libs/craftmcp-debugger-sample.jar`.
-콘솔 명령: `craftdebug calculate manual-001 7 3` → `damage=10`.
-중단점: `io.github.craftmcp.debuggersample.DamageCalculator`, 7번 줄의 `return result;`.
-인자·damage·result 객체·inputs 배열을 조회한다. RCON과 플레이어 입력은 거절한다.
-
-RCON 통합용 명령은 별도다:
-
-```text
-craftdebugrcon calculate rcon-demo-001 7 3
-```
-
-`RemoteConsoleCommandSender`만 허용한다. 로컬 콘솔·플레이어·그 외 sender는
-`REMOTE_CONSOLE_REQUIRED`로 거절하며 기존 `craftdebug`의 콘솔 전용 동작은 유지한다.
-출력은 `CRAFTDEBUG_RCON v=1`으로 시작하고 최종 `status=ok|error ... end=1` 줄로 끝난다.
-각 줄에 LF를 붙이며 Paper가 추가하는 빈 줄은 허용한다.
-
-입력·출력 파서·B의 command_id/arguments·중단점·ID 연결·통합 driver는
-[D → B 계약](../../docs/d-rcon-debugger-contract.md), 확인한 범위는
-[검증 기록](../../docs/d-rcon-debugger-validation.md)을 따른다.
-빌드의 JUnit 시험은 Paper API 인터페이스의 합성 sender를 사용한다. 실제 RCON은
-`tests/integration/probe_rcon_paper.py`로 별도 검증한다.
-
-빌드·배포·JDWP·MCP·실제 Paper 검증은 [Python 디버거 안내](../../docs/debugger-python.md)를 따른다.
+JAR를 `mc_server/plugins/`에 복사하고 서버를 `start-debug`로 다시 시작합니다. 디버거 설정의 프로젝트 ID는 `debugger-sample`입니다.
+실제 서버에서의 전체 검증은 [개발과 테스트](../../docs/development.md#실제-paper-검증)를 보세요.
