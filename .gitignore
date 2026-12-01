@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Paper test server
+run/
+
+# Python tool cache
+__pycache__/

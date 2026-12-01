@@ -3,9 +3,9 @@
 Every pixel is defined in this file (no vanilla assets are copied), so the output can be
 committed freely. Run from anywhere:
 
-    python plugin_template/marvel_heroes/tools/gen_hero_textures.py
+    python tools/gen_hero_textures.py
 
-Requires Pillow. Output goes to ``plugin_template/marvel_heroes/resourcepack``.
+Requires Pillow. Output goes to ``resourcepack/`` next to this ``tools/`` directory.
 """
 
 from __future__ import annotations
