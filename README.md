@@ -103,6 +103,7 @@ GitHub Actions(`.github/workflows/ci.yml`)가 push마다 Windows에서 같은 �
 | `plugin/marvel-heroes` | 아이언맨·스파이더맨·토르 슈트 |
 | `plugin/blaze-fireball` | 블레이즈 막대기 우클릭으로 파이어볼 발사 |
 | `plugin/weight-movement` | 장비 무게에 따라 이동 속도 변화 |
+| `plugin/presentation-hall` | 게임 안 시청각실 스크린에 발표 슬라이드 표시 (`/present start`) |
 
 `plugin/*` 브랜치는 CraftMCP로 만들고 시험한 Paper 1.20.1 플러그인이며, 각각 브랜치 루트에서 독립적으로 빌드합니다.
 
